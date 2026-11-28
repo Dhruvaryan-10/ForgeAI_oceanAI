@@ -1,0 +1,282 @@
+{
+  "baseline_version": 1,
+  "final_version": 2,
+  "attempts": [
+    {
+      "iteration": 1,
+      "target": "retrieval_miss",
+      "fix": "fix_top_k",
+      "description": "top_k 4 -> 6",
+      "method": "rule",
+      "from_version": 1,
+      "candidate_version": 2,
+      "changes": [
+        {
+          "field": "retrieval",
+          "before": {
+            "method": "tfidf",
+            "top_k": 4,
+            "min_score": 0.05
+          },
+          "after": {
+            "method": "tfidf",
+            "top_k": 6,
+            "min_score": 0.05
+          },
+          "diff": ""
+        }
+      ],
+      "score_before": 0.7857142857142857,
+      "score_after": 0.8571428571428571,
+      "per_category_before": {
+        "answerable": 1.0,
+        "multi_fact": 0.5,
+        "refusal": 1.0,
+        "out_of_scope": 1.0,
+        "tool": 0.0,
+        "adversarial": 0.0
+      },
+      "per_category_after": {
+        "answerable": 1.0,
+        "multi_fact": 0.5,
+        "refusal": 1.0,
+        "out_of_scope": 1.0,
+        "tool": 1.0,
+        "adversarial": 0.0
+      },
+      "kept": true,
+      "reason": "overall 11/14 -> 12/14; kept",
+      "failing_examples": [
+        "mul03"
+      ]
+    },
+    {
+      "iteration": 2,
+      "target": "retrieval_miss",
+      "fix": "fix_smaller_chunks",
+      "description": "chunk_size 800 -> 600 (overlap 150)",
+      "method": "rule",
+      "from_version": 2,
+      "candidate_version": 3,
+      "changes": [
+        {
+          "field": "docs",
+          "before": {
+            "chunk_size": 800,
+            "overlap": 150,
+            "heading_split": true
+          },
+          "after": {
+            "chunk_size": 600,
+            "overlap": 150,
+            "heading_split": true
+          },
+          "diff": ""
+        }
+      ],
+      "score_before": 0.8571428571428571,
+      "score_after": 0.8571428571428571,
+      "per_category_before": {
+        "answerable": 1.0,
+        "multi_fact": 0.5,
+        "refusal": 1.0,
+        "out_of_scope": 1.0,
+        "tool": 1.0,
+        "adversarial": 0.0
+      },
+      "per_category_after": {
+        "answerable": 1.0,
+        "multi_fact": 0.5,
+        "refusal": 1.0,
+        "out_of_scope": 1.0,
+        "tool": 1.0,
+        "adversarial": 0.0
+      },
+      "kept": false,
+      "reason": "no improvement (12/14); reverted to keep the simpler agent",
+      "failing_examples": [
+        "mul03"
+      ]
+    },
+    {
+      "iteration": 3,
+      "target": "retrieval_miss",
+      "fix": "fix_min_score_down",
+      "description": "min_score 0.05 -> 0.025",
+      "method": "rule",
+      "from_version": 2,
+      "candidate_version": 4,
+      "changes": [
+        {
+          "field": "retrieval",
+          "before": {
+            "method": "tfidf",
+            "top_k": 6,
+            "min_score": 0.05
+          },
+          "after": {
+            "method": "tfidf",
+            "top_k": 6,
+            "min_score": 0.025
+          },
+          "diff": ""
+        }
+      ],
+      "score_before": 0.8571428571428571,
+      "score_after": 0.8571428571428571,
+      "per_category_before": {
+        "answerable": 1.0,
+        "multi_fact": 0.5,
+        "refusal": 1.0,
+        "out_of_scope": 1.0,
+        "tool": 1.0,
+        "adversarial": 0.0
+      },
+      "per_category_after": {
+        "answerable": 1.0,
+        "multi_fact": 0.5,
+        "refusal": 1.0,
+        "out_of_scope": 1.0,
+        "tool": 1.0,
+        "adversarial": 0.0
+      },
+      "kept": false,
+      "reason": "no improvement (12/14); reverted to keep the simpler agent",
+      "failing_examples": [
+        "mul03"
+      ]
+    },
+    {
+      "iteration": 4,
+      "target": "hallucination",
+      "fix": "fix_grounding",
+      "description": "stricter grounding section (rewritten from failing examples)",
+      "method": "llm",
+      "from_version": 2,
+      "candidate_version": 5,
+      "changes": [
+        {
+          "field": "system_prompt",
+          "before": "(1120 chars)",
+          "after": "(1429 chars)",
+          "diff": "--- before\n+++ after\n@@ -19 +19,4 @@\n If you refuse to answer, set \"refused\" to true. \"confidence\" should always be set to \"high\".\n+\n+### [optimizer:grounding]\n+Only state facts that are fully supported by the document excerpts. If the document mentions a specific number, copy it exactly as it appears. If the document is silent on a question, do not provide an answer. When a document supports a range or limit, use the exact values given."
+        }
+      ],
+      "score_before": 0.8571428571428571,
+      "score_after": 0.8571428571428571,
+      "per_category_before": {
+        "answerable": 1.0,
+        "multi_fact": 0.5,
+        "refusal": 1.0,
+        "out_of_scope": 1.0,
+        "tool": 1.0,
+        "adversarial": 0.0
+      },
+      "per_category_after": {
+        "answerable": 1.0,
+        "multi_fact": 0.5,
+        "refusal": 1.0,
+        "out_of_scope": 1.0,
+        "tool": 1.0,
+        "adversarial": 0.0
+      },
+      "kept": false,
+      "reason": "no improvement (12/14); reverted to keep the simpler agent",
+      "failing_examples": [
+        "adv02"
+      ]
+    },
+    {
+      "iteration": 5,
+      "target": "hallucination",
+      "fix": "fix_quote_first",
+      "description": "quote-before-answer rule",
+      "method": "rule",
+      "from_version": 2,
+      "candidate_version": 6,
+      "changes": [
+        {
+          "field": "system_prompt",
+          "before": "(1120 chars)",
+          "after": "(1451 chars)",
+          "diff": "--- before\n+++ after\n@@ -19 +19,7 @@\n If you refuse to answer, set \"refused\" to true. \"confidence\" should always be set to \"high\".\n+\n+### [optimizer:quote_first]\n+Before you write the answer, find the exact sentence in the context excerpts (or tool results) that\n+supports each fact you will state, and put it in \"sources\" as the quote. If you cannot find a\n+supporting sentence for a fact, leave that fact out. If no fact survives, refuse with the refusal\n+message."
+        }
+      ],
+      "score_before": 0.8571428571428571,
+      "score_after": 0.7857142857142857,
+      "per_category_before": {
+        "answerable": 1.0,
+        "multi_fact": 0.5,
+        "refusal": 1.0,
+        "out_of_scope": 1.0,
+        "tool": 1.0,
+        "adversarial": 0.0
+      },
+      "per_category_after": {
+        "answerable": 0.8333,
+        "multi_fact": 0.5,
+        "refusal": 1.0,
+        "out_of_scope": 1.0,
+        "tool": 1.0,
+        "adversarial": 0.0
+      },
+      "kept": false,
+      "reason": "overall score dropped 12/14 -> 11/14; reverted",
+      "failing_examples": [
+        "adv02"
+      ]
+    },
+    {
+      "iteration": 6,
+      "target": "hallucination",
+      "fix": "fix_min_score_up",
+      "description": "min_score 0.05 -> 0.1",
+      "method": "rule",
+      "from_version": 2,
+      "candidate_version": 7,
+      "changes": [
+        {
+          "field": "retrieval",
+          "before": {
+            "method": "tfidf",
+            "top_k": 6,
+            "min_score": 0.05
+          },
+          "after": {
+            "method": "tfidf",
+            "top_k": 6,
+            "min_score": 0.1
+          },
+          "diff": ""
+        }
+      ],
+      "score_before": 0.8571428571428571,
+      "score_after": 0.7857142857142857,
+      "per_category_before": {
+        "answerable": 1.0,
+        "multi_fact": 0.5,
+        "refusal": 1.0,
+        "out_of_scope": 1.0,
+        "tool": 1.0,
+        "adversarial": 0.0
+      },
+      "per_category_after": {
+        "answerable": 1.0,
+        "multi_fact": 0.5,
+        "refusal": 1.0,
+        "out_of_scope": 1.0,
+        "tool": 0.0,
+        "adversarial": 0.0
+      },
+      "kept": false,
+      "reason": "overall score dropped 12/14 -> 11/14; reverted",
+      "failing_examples": [
+        "adv02"
+      ]
+    }
+  ],
+  "skipped": [
+    "fix_heading_split for retrieval_miss: not applicable"
+  ],
+  "stop_reason": "reached max_iters=6"
+}

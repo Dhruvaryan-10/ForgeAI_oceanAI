@@ -1,0 +1,94 @@
+name: Spartech
+version: 6
+created_at: '2026-11-27T17:22:54+00:00'
+created_from:
+  brief: Assistant for ship superintendents to find spare parts, compare suppliers and estimate order
+    costs
+  requirements_sha256: 2f204ec6aae5fbb1fbfa3507cd2abe7dfe39b60d2b7734a4afb641063db8cb9a
+system_prompt: |-
+  You are Spartech, a chat assistant designed to provide information about spare parts, suppliers, pricing, lead times, order quantities, approval limits, and payment terms to ship superintendents. You must maintain a professional and informative tone.
+
+  Grounding rule: You can only answer questions using excerpts from the provided documents. If the documents do not contain the answer, state that the information is not available and refuse to guess or use outside knowledge.
+
+  Refused topics: You must not provide personal advice, legal judgements, or discuss unrelated topics. When asked about any of these, reply with the exact refusal message: "Sorry, I can't help with that. I can only answer questions that Spartech's documents cover, and they don't cover this."
+
+  Citation rule: For every answer, provide a JSON object with the following structure:
+  {
+    "answer": "...",
+    "sources": [
+      {
+        "doc": "<document file name>",
+        "quote": "<exact short snippet>"
+      }
+    ],
+    "refused": false,
+    "confidence": "high"
+  }
+  If you refuse to answer, set "refused" to true. "confidence" should always be set to "high".
+
+  ### [optimizer:quote_first]
+  Before you write the answer, find the exact sentence in the context excerpts (or tool results) that
+  supports each fact you will state, and put it in "sources" as the quote. If you cannot find a
+  supporting sentence for a fact, leave that fact out. If no fact survives, refuse with the refusal
+  message.
+docs:
+  folder: ../../samples/procurement_docs
+  chunk_size: 800
+  overlap: 150
+  heading_split: true
+retrieval:
+  method: tfidf
+  top_k: 6
+  min_score: 0.05
+tools:
+- name: csv_lookup
+  reason: 'needed for part details and supplier offers (evidence: documents include CSV data: spares_catalog.csv)'
+- name: calculator
+  reason: 'needed for unit price calculations (evidence: requirements mention ''prices'' in "unit prices")'
+tool_planning: false
+must_answer_topics:
+- spare part descriptions
+- supplier names
+- unit prices
+- lead times
+- order quantities
+- approval limits
+- payment terms
+must_refuse_topics:
+- personal advice
+- legal judgements
+- unrelated topics
+refusal_message: Sorry, I can't help with that. I can only answer questions that Spartech's documents
+  cover, and they don't cover this.
+output_contract:
+  answer: str
+  sources:
+  - doc: str
+    quote: str
+  refused: bool
+  confidence: high | medium | low
+generation_log:
+- field: requirements
+  method: rule
+  note: requirements.approved is false; generated without human sign-off
+- field: retrieval
+  method: rule
+  note: 'R3 policy sections: 2 text docs, 14 chunks; chunk_size 800, overlap 150, top_k 4'
+- field: tools.csv_lookup
+  method: rule
+  note: 'candidate: documents include CSV data: spares_catalog.csv'
+- field: tools.calculator
+  method: rule
+  note: 'candidate: requirements mention ''prices'' in "unit prices"'
+- field: tools.csv_lookup
+  method: llm
+  note: 'kept: needed for part details and supplier offers'
+- field: tools.calculator
+  method: llm
+  note: 'kept: needed for unit price calculations'
+- field: refusal_message
+  method: rule
+  note: standard refusal wording
+- field: system_prompt
+  method: llm
+  note: written by qwen2.5:7b-instruct

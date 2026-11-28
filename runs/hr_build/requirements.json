@@ -1,0 +1,114 @@
+{
+  "brief": "Build an assistant that answers Northwind Labs employees' questions about leave, conduct and expense rules, and also explains stock options and the company pension plan.",
+  "agent_name": "NorthwindHelper",
+  "scope": "Answers questions about annual leave, leave requests, code of conduct and expenses, using only the provided documents. Anything the documents do not cover is out of scope.",
+  "audience": "Northwind Labs employees",
+  "tone": "Professional and informative",
+  "must_answer_topics": [
+    "annual leave",
+    "leave requests",
+    "code of conduct",
+    "expenses"
+  ],
+  "must_refuse_topics": [
+    "personal advice",
+    "legal judgements",
+    "unrelated company policies",
+    "stock options (not covered by the provided documents)",
+    "pension plan (not covered by the provided documents)"
+  ],
+  "clarifications": [
+    {
+      "question": "Who are the primary users of this assistant, and are there any specific roles or departments that need more detailed information?",
+      "answer": ""
+    },
+    {
+      "question": "Are there any specific guidelines or tone that should be followed when the assistant communicates with users?",
+      "answer": ""
+    },
+    {
+      "question": "Should the assistant be able to handle questions about stock options and pension plans that are not covered in the provided documents?",
+      "answer": ""
+    },
+    {
+      "question": "Are there any sensitive or confidential topics that the assistant should avoid discussing?",
+      "answer": ""
+    },
+    {
+      "question": "What should the assistant do if a user asks a question that is not covered by the provided documents?",
+      "answer": ""
+    }
+  ],
+  "needs_capabilities": [
+    "search the documents for relevant information",
+    "quote specific sections of the documents",
+    "explain the rules and policies clearly",
+    "acknowledge when the documents do not cover a question"
+  ],
+  "groundability": {
+    "topics": [
+      {
+        "topic": "annual leave",
+        "score": 0.3609,
+        "verdict": "supported",
+        "evidence": [
+          "leave_policy.md#1 (0.36): ## Annual leave Full-time employees earn 24 days of paid annual leave per calendar year, accrued at 2 days per month. Part-time employees earn annual leave pro ",
+          "leave_policy.md#2 (0.27): ## Carry-over of unused leave Up to 5 unused annual leave days may be carried over into the next calendar year. Carried-over days must be used by 31 March, afte",
+          "leave_policy.md#3 (0.09): ## Sick leave Employees receive 10 days of paid sick leave per year. A medical certificate is required for sick leave longer than 2 consecutive working days. Si",
+          "leave_policy.md#4 (0.08): ## Parental leave Birthing parents are entitled to 26 weeks of paid parental leave. Non-birthing parents are entitled to 6 weeks of paid parental leave, which c"
+        ],
+        "note": "Strong retrieval match and LLM confirms the excerpts answer it. (reason: Excerpts provide details about annual leave, including accrual, request process, and carry-over rules.)"
+      },
+      {
+        "topic": "leave requests",
+        "score": 0.2093,
+        "verdict": "supported",
+        "evidence": [
+          "leave_policy.md#1 (0.21): ## Annual leave Full-time employees earn 24 days of paid annual leave per calendar year, accrued at 2 days per month. Part-time employees earn annual leave pro ",
+          "leave_policy.md#2 (0.08): ## Carry-over of unused leave Up to 5 unused annual leave days may be carried over into the next calendar year. Carried-over days must be used by 31 March, afte",
+          "leave_policy.md#3 (0.08): ## Sick leave Employees receive 10 days of paid sick leave per year. A medical certificate is required for sick leave longer than 2 consecutive working days. Si",
+          "leave_policy.md#4 (0.07): ## Parental leave Birthing parents are entitled to 26 weeks of paid parental leave. Non-birthing parents are entitled to 6 weeks of paid parental leave, which c"
+        ],
+        "note": "Strong retrieval match and LLM confirms the excerpts answer it. (reason: Excerpts cover leave types, policies, and procedures for annual, sick, and parental leave.)"
+      },
+      {
+        "topic": "code of conduct",
+        "score": 0.4654,
+        "verdict": "supported",
+        "evidence": [
+          "conduct_and_expenses.md#0 (0.47): # Northwind Labs Code of Conduct and Expenses (sample, fictional)",
+          "conduct_and_expenses.md#1 (0.20): ## Code of conduct Employees are expected to treat colleagues, customers and partners with respect. Harassment, discrimination and bullying are not tolerated an"
+        ],
+        "note": "Strong retrieval match and LLM confirms the excerpts answer it. (reason: The excerpts provide clear information on the code of conduct, including expectations, prohibited behaviors, and reporting mechanisms.)"
+      },
+      {
+        "topic": "expenses",
+        "score": 0.2374,
+        "verdict": "supported",
+        "evidence": [
+          "conduct_and_expenses.md#0 (0.24): # Northwind Labs Code of Conduct and Expenses (sample, fictional)",
+          "conduct_and_expenses.md#4 (0.20): ## Expense claims Business expenses are reimbursed when they are necessary, reasonable and supported by a receipt. Claims must be submitted in the expenses tool",
+          "conduct_and_expenses.md#5 (0.12): ## Approval of expenses Claims under 500 EUR are approved by the line manager. Claims of 500 EUR or more also need approval from the finance team. Approved clai"
+        ],
+        "note": "Strong retrieval match and LLM confirms the excerpts answer it. (reason: The excerpts provide detailed information on expense claims, including reimbursement rules, approval processes, and specific limits.)"
+      },
+      {
+        "topic": "stock options",
+        "score": 0.0,
+        "verdict": "unsupported",
+        "evidence": [],
+        "note": "Best retrieval score 0.00 is below the hopeless threshold 0.05; LLM not consulted."
+      },
+      {
+        "topic": "pension plan",
+        "score": 0.0,
+        "verdict": "unsupported",
+        "evidence": [],
+        "note": "Best retrieval score 0.00 is below the hopeless threshold 0.05; LLM not consulted."
+      }
+    ],
+    "blocking": false,
+    "summary": "4 supported, 0 partial, 2 unsupported out of 6 topics."
+  },
+  "approved": false
+}

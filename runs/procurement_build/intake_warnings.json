@@ -1,0 +1,4 @@
+[
+  "Topic 'supplier names' is only partially supported (score 0.22). LLM says the excerpts only partly answer this topic. (reason: The excerpts mention supplier names but do not list them.)",
+  "Topic 'order quantities' is only partially supported (score 0.29). LLM says the excerpts only partly answer this topic. (reason: Excerpts mention order quantities but do not provide specific details about minimum order quantities.)"
+]

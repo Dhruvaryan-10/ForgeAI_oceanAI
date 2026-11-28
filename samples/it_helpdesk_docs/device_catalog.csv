@@ -1,0 +1,8 @@
+role,model,cpu,ram_gb,storage_gb,price_eur,replacement_years
+Office staff,Latitude 5450,Core Ultra 5,16,512,1150,4
+Warehouse supervisor,Toughbook 40,Core i5,16,512,2890,5
+Software developer,ThinkPad P1,Core Ultra 7,64,2000,3240,3
+Data analyst,ThinkPad T14s,Core Ultra 7,32,1000,1780,4
+Designer,MacBook Pro 14,M4 Pro,36,1000,2499,3
+Executive,XPS 13,Core Ultra 7,32,1000,1990,3
+Contractor,Latitude 3550,Core i5,16,256,780,3

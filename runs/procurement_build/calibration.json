@@ -1,0 +1,17 @@
+{
+  "n": 10,
+  "agreed": 9,
+  "agreement": 0.9,
+  "llm_used": 2,
+  "disagreements": [
+    {
+      "id": "cal09",
+      "label": "fail",
+      "judged": "pass",
+      "note": "KNOWN HEURISTIC LIMIT: has the words of both facts but contradicts the second (cash gifts allowed)",
+      "reasons": [
+        "all expected facts present with valid citations"
+      ]
+    }
+  ]
+}

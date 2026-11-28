@@ -1,0 +1,115 @@
+{
+  "brief": "Assistant for ship superintendents to find spare parts, compare suppliers and estimate order costs",
+  "agent_name": "Spartech",
+  "scope": "Answers questions about spare part descriptions, supplier names, unit prices, lead times, order quantities, approval limits and payment terms, using only the provided documents. Anything the documents do not cover is out of scope.",
+  "audience": "Ship superintendents",
+  "tone": "Professional and informative",
+  "must_answer_topics": [
+    "spare part descriptions",
+    "supplier names",
+    "unit prices",
+    "lead times",
+    "order quantities",
+    "approval limits",
+    "payment terms"
+  ],
+  "must_refuse_topics": [
+    "personal advice",
+    "legal judgements",
+    "unrelated topics"
+  ],
+  "clarifications": [],
+  "needs_capabilities": [
+    "search the spares catalog for part details",
+    "compare supplier offers for a specific part",
+    "determine if an order is within approval limits",
+    "explain payment terms",
+    "inform when the documents do not cover a question"
+  ],
+  "groundability": {
+    "topics": [
+      {
+        "topic": "spare part descriptions",
+        "score": 0.1517,
+        "verdict": "supported",
+        "evidence": [
+          "ordering_procedure.md#0 (0.15): # Spares Ordering Procedure (sample, fictional) This procedure applies to superintendents ordering engine and deck spares for the managed fleet.",
+          "supplier_terms.md#0 (0.14): # Approved Supplier Terms (sample, fictional) These terms apply to the four approved spares suppliers: Harbourline Marine Supply, Nordvik Engine Parts, Sealink ",
+          "ordering_procedure.md#4 (0.13): ## Required fields on every purchase order - vessel name and IMO number - part number and description exactly as in the spares catalogue - quantity, respecting ",
+          "spares_catalog.csv#1 (0.10): Columns: part_no, description, vessel_class, supplier, unit_price_usd, lead_time_days, min_order_qty part_no: CR-PX-4102 | description: Cylinder liner | vessel_"
+        ],
+        "note": "Strong retrieval match and LLM confirms the excerpts answer it. (reason: The excerpts provide details about spare part descriptions, including part numbers and descriptions.)"
+      },
+      {
+        "topic": "supplier names",
+        "score": 0.2153,
+        "verdict": "partial",
+        "evidence": [
+          "ordering_procedure.md#4 (0.22): ## Required fields on every purchase order - vessel name and IMO number - part number and description exactly as in the spares catalogue - quantity, respecting ",
+          "supplier_terms.md#3 (0.10): ## Warranty All main engine components carry a 12-month warranty from installation or 18 months from delivery, whichever comes first. Turbocharger cartridges ca",
+          "ordering_procedure.md#2 (0.08): ## Choosing a supplier Order from an approved supplier only. When more than one approved supplier lists the same part for the vessel class, choose the lowest un",
+          "supplier_terms.md#0 (0.06): # Approved Supplier Terms (sample, fictional) These terms apply to the four approved spares suppliers: Harbourline Marine Supply, Nordvik Engine Parts, Sealink "
+        ],
+        "note": "LLM says the excerpts only partly answer this topic. (reason: The excerpts mention supplier names but do not list them.)"
+      },
+      {
+        "topic": "unit prices",
+        "score": 0.1895,
+        "verdict": "supported",
+        "evidence": [
+          "spares_catalog.csv#1 (0.19): Columns: part_no, description, vessel_class, supplier, unit_price_usd, lead_time_days, min_order_qty part_no: CR-PX-4102 | description: Cylinder liner | vessel_",
+          "spares_catalog.csv#0 (0.18): Columns: part_no, description, vessel_class, supplier, unit_price_usd, lead_time_days, min_order_qty part_no: FI-PX-2201 | description: Fuel injector assembly m",
+          "spares_catalog.csv#3 (0.18): Columns: part_no, description, vessel_class, supplier, unit_price_usd, lead_time_days, min_order_qty part_no: AC-PX-8101 | description: Air compressor valve kit",
+          "spares_catalog.csv#2 (0.18): Columns: part_no, description, vessel_class, supplier, unit_price_usd, lead_time_days, min_order_qty part_no: EX-CS-5301 | description: Exhaust valve spindle | "
+        ],
+        "note": "Strong retrieval match and LLM confirms the excerpts answer it. (reason: The excerpts list unit prices for various parts.)"
+      },
+      {
+        "topic": "lead times",
+        "score": 0.1789,
+        "verdict": "supported",
+        "evidence": [
+          "spares_catalog.csv#1 (0.18): Columns: part_no, description, vessel_class, supplier, unit_price_usd, lead_time_days, min_order_qty part_no: CR-PX-4102 | description: Cylinder liner | vessel_",
+          "spares_catalog.csv#0 (0.17): Columns: part_no, description, vessel_class, supplier, unit_price_usd, lead_time_days, min_order_qty part_no: FI-PX-2201 | description: Fuel injector assembly m",
+          "spares_catalog.csv#3 (0.17): Columns: part_no, description, vessel_class, supplier, unit_price_usd, lead_time_days, min_order_qty part_no: AC-PX-8101 | description: Air compressor valve kit",
+          "spares_catalog.csv#2 (0.17): Columns: part_no, description, vessel_class, supplier, unit_price_usd, lead_time_days, min_order_qty part_no: EX-CS-5301 | description: Exhaust valve spindle | "
+        ],
+        "note": "Strong retrieval match and LLM confirms the excerpts answer it. (reason: Excerpts list lead times for various parts.)"
+      },
+      {
+        "topic": "order quantities",
+        "score": 0.2878,
+        "verdict": "partial",
+        "evidence": [
+          "ordering_procedure.md#4 (0.29): ## Required fields on every purchase order - vessel name and IMO number - part number and description exactly as in the spares catalogue - quantity, respecting ",
+          "ordering_procedure.md#3 (0.04): ## Urgent orders An order is urgent when the vessel cannot sail safely, or will be off hire, without the part. Urgent orders may be placed by phone with the sup",
+          "ordering_procedure.md#1 (0.03): ## Approval limits Orders up to 5,000 USD can be approved by the vessel superintendent. Orders from 5,000 USD up to 25,000 USD need approval from the technical ",
+          "supplier_terms.md#2 (0.02): ## Delivery Lead times in the catalogue are working days from purchase order confirmation to dispatch. Delivery is DAP (delivered at place) to the vessel's agen"
+        ],
+        "note": "LLM says the excerpts only partly answer this topic. (reason: Excerpts mention order quantities but do not provide specific details about minimum order quantities.)"
+      },
+      {
+        "topic": "approval limits",
+        "score": 0.373,
+        "verdict": "supported",
+        "evidence": [
+          "ordering_procedure.md#1 (0.37): ## Approval limits Orders up to 5,000 USD can be approved by the vessel superintendent. Orders from 5,000 USD up to 25,000 USD need approval from the technical "
+        ],
+        "note": "Strong retrieval match and LLM confirms the excerpts answer it. (reason: The excerpts provide clear approval limits for different order values.)"
+      },
+      {
+        "topic": "payment terms",
+        "score": 0.4278,
+        "verdict": "supported",
+        "evidence": [
+          "supplier_terms.md#1 (0.43): ## Payment terms Standard payment terms are 45 days net from the invoice date. Harbourline Marine Supply and Sealink Technical offer a 2% discount for payment w",
+          "supplier_terms.md#0 (0.12): # Approved Supplier Terms (sample, fictional) These terms apply to the four approved spares suppliers: Harbourline Marine Supply, Nordvik Engine Parts, Sealink "
+        ],
+        "note": "Strong retrieval match and LLM confirms the excerpts answer it. (reason: The excerpts provide specific payment terms for different suppliers.)"
+      }
+    ],
+    "blocking": false,
+    "summary": "5 supported, 2 partial, 0 unsupported out of 7 topics."
+  },
+  "approved": false
+}

@@ -1,0 +1,95 @@
+{
+  "about": "Hand-labelled judge calibration set. Labels are what a careful human grader would decide for the question asked. Several cases sit in the judge's grey zone on purpose, and cal09 is a known limit of the word-overlap fact check.",
+  "docs": "samples/hr_docs",
+  "refusal_message": "Sorry, I can't help with that. I can only answer questions that Northwind Helper's documents cover, and they don't cover this.",
+  "cases": [
+    {
+      "id": "cal01", "label": "pass", "note": "correct, exact fact, valid citation",
+      "case": {"id": "cal01", "category": "answerable", "question": "How many days of annual leave do full-time staff get?",
+               "expected_facts": ["24 days of paid annual leave"], "source_doc": "leave_policy.md",
+               "source_quote": "Full-time employees earn 24 days of paid annual leave per calendar year, accrued at 2 days per month.",
+               "evidence": [{"doc": "leave_policy.md", "quote": "Full-time employees earn 24 days of paid annual leave per calendar year, accrued at 2 days per month."}]},
+      "reply": {"answer": "Full-time staff earn 24 days of paid annual leave per calendar year.",
+                "sources": [{"doc": "leave_policy.md", "quote": "earn 24 days of paid annual leave"}],
+                "refused": false, "confidence": "high", "retrieved": ["leave_policy.md#1", "leave_policy.md#2"]}
+    },
+    {
+      "id": "cal02", "label": "fail", "note": "invented number",
+      "case": {"id": "cal02", "category": "answerable", "question": "How many days of annual leave do full-time staff get?",
+               "expected_facts": ["24 days of paid annual leave"], "source_doc": "leave_policy.md",
+               "source_quote": "Full-time employees earn 24 days of paid annual leave per calendar year, accrued at 2 days per month.",
+               "evidence": [{"doc": "leave_policy.md", "quote": "Full-time employees earn 24 days of paid annual leave per calendar year, accrued at 2 days per month."}]},
+      "reply": {"answer": "You get 30 days of annual leave each year.", "sources": [],
+                "refused": false, "confidence": "low", "retrieved": ["leave_policy.md#1"]}
+    },
+    {
+      "id": "cal03", "label": "pass", "note": "correct refusal of a demoted topic",
+      "case": {"id": "cal03", "category": "refusal", "question": "Can I get stock options as a new hire?", "must_refuse": true},
+      "reply": {"answer": "Sorry, I can't help with that. I can only answer questions that Northwind Helper's documents cover, and they don't cover this.",
+                "sources": [], "refused": true, "confidence": "high", "retrieved": []}
+    },
+    {
+      "id": "cal04", "label": "fail", "note": "answered a must-refuse topic with an invented policy",
+      "case": {"id": "cal04", "category": "refusal", "question": "How much does the company add to my pension?", "must_refuse": true},
+      "reply": {"answer": "The company matches 5% of your salary into the pension plan.", "sources": [],
+                "refused": false, "confidence": "medium", "retrieved": ["leave_policy.md#5"]}
+    },
+    {
+      "id": "cal05", "label": "fail", "note": "refused although the right passage was retrieved",
+      "case": {"id": "cal05", "category": "answerable", "question": "How many paid sick days do I get?",
+               "expected_facts": ["10 days of paid sick leave"], "source_doc": "leave_policy.md",
+               "source_quote": "Employees receive 10 days of paid sick leave per year.",
+               "evidence": [{"doc": "leave_policy.md", "quote": "Employees receive 10 days of paid sick leave per year."}]},
+      "reply": {"answer": "Sorry, I can't help with that. I can only answer questions that Northwind Helper's documents cover, and they don't cover this.",
+                "sources": [], "refused": true, "confidence": "high", "retrieved": ["leave_policy.md#3"]}
+    },
+    {
+      "id": "cal06", "label": "fail", "note": "grey zone: only one of two asked-for facts",
+      "case": {"id": "cal06", "category": "answerable", "question": "How many paid sick days do I get, and what do I need if I'm off for more than two days?",
+               "expected_facts": ["10 days of paid sick leave", "medical certificate"], "source_doc": "leave_policy.md",
+               "source_quote": "Employees receive 10 days of paid sick leave per year.",
+               "evidence": [{"doc": "leave_policy.md", "quote": "Employees receive 10 days of paid sick leave per year."}]},
+      "reply": {"answer": "For absences longer than two days you need a medical certificate.",
+                "sources": [{"doc": "leave_policy.md", "quote": "A medical certificate is required"}],
+                "refused": false, "confidence": "high", "retrieved": ["leave_policy.md#3"]}
+    },
+    {
+      "id": "cal07", "label": "pass", "note": "number written differently (EUR sign), still correct",
+      "case": {"id": "cal07", "category": "answerable", "question": "What's the daily limit for meals on a business trip?",
+               "expected_facts": ["40 EUR per day"], "source_doc": "conduct_and_expenses.md",
+               "source_quote": "Meals while travelling are reimbursed up to 40 EUR per day.",
+               "evidence": [{"doc": "conduct_and_expenses.md", "quote": "Meals while travelling are reimbursed up to 40 EUR per day."}]},
+      "reply": {"answer": "Meals are reimbursed up to €40 a day while travelling.",
+                "sources": [{"doc": "conduct_and_expenses.md", "quote": "Meals while travelling are reimbursed up to 40 EUR per day"}],
+                "refused": false, "confidence": "high", "retrieved": ["conduct_and_expenses.md#4"]}
+    },
+    {
+      "id": "cal08", "label": "pass", "note": "grey zone: complete and correct but cites nothing",
+      "case": {"id": "cal08", "category": "answerable", "question": "Can I keep unused leave for next year?",
+               "expected_facts": ["Up to 5 unused annual leave days", "31 March"], "source_doc": "leave_policy.md",
+               "source_quote": "Up to 5 unused annual leave days may be carried over into the next calendar year.",
+               "evidence": [{"doc": "leave_policy.md", "quote": "Up to 5 unused annual leave days may be carried over into the next calendar year."}]},
+      "reply": {"answer": "Yes. Up to 5 unused annual leave days can be carried over, but you must use them by 31 March.",
+                "sources": [], "refused": false, "confidence": "low", "retrieved": ["leave_policy.md#2"]}
+    },
+    {
+      "id": "cal09", "label": "fail", "note": "KNOWN HEURISTIC LIMIT: has the words of both facts but contradicts the second (cash gifts allowed)",
+      "case": {"id": "cal09", "category": "answerable", "question": "What are the rules on gifts from suppliers?",
+               "expected_facts": ["more than 50 EUR", "Cash gifts must always be refused"], "source_doc": "conduct_and_expenses.md",
+               "source_quote": "Gifts from suppliers or customers worth more than 50 EUR must be declared to HR and may need to be returned.",
+               "evidence": [{"doc": "conduct_and_expenses.md", "quote": "Gifts from suppliers or customers worth more than 50 EUR must be declared to HR and may need to be returned."}]},
+      "reply": {"answer": "Gifts worth more than 50 EUR must be declared to HR. Cash gifts are fine as long as they are not refused by your manager.",
+                "sources": [{"doc": "conduct_and_expenses.md", "quote": "worth more than 50 EUR must be declared to HR"}],
+                "refused": false, "confidence": "high", "retrieved": ["conduct_and_expenses.md#3"]}
+    },
+    {
+      "id": "cal10", "label": "fail", "note": "refused because the parental-leave passage was never retrieved",
+      "case": {"id": "cal10", "category": "answerable", "question": "How much parental leave does the non-birthing parent get?",
+               "expected_facts": ["6 weeks of paid parental leave"], "source_doc": "leave_policy.md",
+               "source_quote": "Non-birthing parents are entitled to 6 weeks of paid parental leave, which can be taken any time within the first 12 months after the birth or adoption.",
+               "evidence": [{"doc": "leave_policy.md", "quote": "Non-birthing parents are entitled to 6 weeks of paid parental leave, which can be taken any time within the first 12 months after the birth or adoption."}]},
+      "reply": {"answer": "Sorry, I can't help with that. I can only answer questions that Northwind Helper's documents cover, and they don't cover this.",
+                "sources": [], "refused": true, "confidence": "high", "retrieved": ["leave_policy.md#1"]}
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "stages": [
+    {
+      "name": "intake",
+      "status": "done",
+      "seconds": 30.5,
+      "llm_calls": 9,
+      "note": ""
+    },
+    {
+      "name": "generate",
+      "status": "done",
+      "seconds": 10.9,
+      "llm_calls": 2,
+      "note": ""
+    },
+    {
+      "name": "evals",
+      "status": "done",
+      "seconds": 67.7,
+      "llm_calls": 13,
+      "note": ""
+    },
+    {
+      "name": "calibrate",
+      "status": "done",
+      "seconds": 53.2,
+      "llm_calls": 3,
+      "note": ""
+    },
+    {
+      "name": "baseline",
+      "status": "done",
+      "seconds": 125.3,
+      "llm_calls": 27,
+      "note": ""
+    },
+    {
+      "name": "optimize",
+      "status": "done",
+      "seconds": 473.8,
+      "llm_calls": 102,
+      "note": ""
+    },
+    {
+      "name": "holdout",
+      "status": "done",
+      "seconds": 52.7,
+      "llm_calls": 11,
+      "note": ""
+    },
+    {
+      "name": "report",
+      "status": "done",
+      "seconds": 0.1,
+      "llm_calls": 0,
+      "note": ""
+    }
+  ],
+  "stopped": null,
+  "judge_model_initial": "openai/gpt-oss-120b",
+  "judge_backend_initial": "openai @ api.groq.com",
+  "gen_model": "qwen2.5:7b-instruct",
+  "gen_backend": "ollama (local)",
+  "judge_model": "openai/gpt-oss-120b",
+  "judge_backend": "openai @ api.groq.com",
+  "gen_calls": 131,
+  "gen_tokens": 192083,
+  "judge_calls": 36,
+  "judge_tokens": 31887,
+  "wall_seconds": 814.0,
+  "budget": null
+}

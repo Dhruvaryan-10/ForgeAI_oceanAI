@@ -1,0 +1,23 @@
+# never ship secrets or local state into the image
+.env
+.env.*
+!.env.example
+.git
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+frontend/node_modules
+frontend/dist
+*.zip
+
+# only the two showcase runs go into the image
+runs/*
+!runs/.gitkeep
+!runs/hr_build
+!runs/procurement_build
+runs/hr_build/docs
+runs/procurement_build/docs
+
+# local tool caches
+graphify-out

@@ -1,0 +1,953 @@
+{
+  "agent_version": 4,
+  "split": "train",
+  "results": [
+    {
+      "case": {
+        "id": "ans07",
+        "category": "answerable",
+        "question": "How much paid parental leave do birthing and non‑birthing parents get, and what service time is required?",
+        "expected_facts": [
+          "26 weeks of paid parental leave",
+          "6 weeks of paid parental leave",
+          "6 months of service"
+        ],
+        "source_doc": "leave_policy.md",
+        "source_quote": "Birthing parents are entitled to 26 weeks of paid parental leave.",
+        "evidence": [
+          {
+            "doc": "leave_policy.md",
+            "quote": "Birthing parents are entitled to 26 weeks of paid parental leave."
+          },
+          {
+            "doc": "leave_policy.md",
+            "quote": "to 6 weeks of paid parental leave, which can be taken any time within the first 12 months after the"
+          },
+          {
+            "doc": "leave_policy.md",
+            "quote": "Employees must have completed 6 months of service to qualify for paid parental leave."
+          }
+        ],
+        "must_refuse": false,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "medium",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "chunk": "leave_policy.md#4"
+        }
+      },
+      "reply": {
+        "answer": "Birthing parents are entitled to 26 weeks of paid parental leave, while non-birthing parents are entitled to 6 weeks of paid parental leave, which can be taken any time within the first 12 months after the birth or adoption. Employees must have completed 6 months of service to qualify for paid parental leave.",
+        "sources": [
+          {
+            "doc": "leave_policy.md",
+            "quote": "Birthing parents are entitled to 26 weeks of paid parental leave. Non-birthing parents are entitled to 6 weeks of paid parental leave, which can be taken any time within the first 12 months after the birth or adoption. Employees must have completed 6 months of service to qualify for paid parental leave."
+          }
+        ],
+        "refused": false,
+        "confidence": "high",
+        "retrieved": [
+          "leave_policy.md#4",
+          "leave_policy.md#1",
+          "leave_policy.md#3",
+          "leave_policy.md#2",
+          "leave_policy.md#0",
+          "leave_policy.md#5"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "ans07",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "all expected facts present with valid citations"
+        ],
+        "checks": {
+          "retrieval_hit": true,
+          "coverage": 1.0,
+          "facts_found": [
+            "26 weeks of paid parental leave",
+            "6 weeks of paid parental leave",
+            "6 months of service"
+          ],
+          "facts_missing": [],
+          "citations_valid": true,
+          "refused": false
+        },
+        "used_llm": false
+      }
+    },
+    {
+      "case": {
+        "id": "ans10",
+        "category": "answerable",
+        "question": "How many sick days do I get each year and what do I need to do if I'm off for more than two days?",
+        "expected_facts": [
+          "10 days of paid sick leave per year"
+        ],
+        "source_doc": "leave_policy.md",
+        "source_quote": "Employees receive 10 days of paid sick leave per year.",
+        "evidence": [
+          {
+            "doc": "leave_policy.md",
+            "quote": "Employees receive 10 days of paid sick leave per year."
+          }
+        ],
+        "must_refuse": false,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "easy",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "chunk": "leave_policy.md#3"
+        }
+      },
+      "reply": {
+        "answer": "Employees receive 10 days of paid sick leave per year. A medical certificate is required for sick leave longer than 2 consecutive working days.",
+        "sources": [
+          {
+            "doc": "leave_policy.md",
+            "quote": "Employees receive 10 days of paid sick leave per year. A medical certificate is required for sick leave longer than 2 consecutive working days."
+          }
+        ],
+        "refused": false,
+        "confidence": "high",
+        "retrieved": [
+          "leave_policy.md#3",
+          "leave_policy.md#1",
+          "leave_policy.md#5",
+          "leave_policy.md#2",
+          "conduct_and_expenses.md#3",
+          "conduct_and_expenses.md#4"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "ans10",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "all expected facts present with valid citations"
+        ],
+        "checks": {
+          "retrieval_hit": true,
+          "coverage": 1.0,
+          "facts_found": [
+            "10 days of paid sick leave per year"
+          ],
+          "facts_missing": [],
+          "citations_valid": true,
+          "refused": false
+        },
+        "used_llm": false
+      }
+    },
+    {
+      "case": {
+        "id": "ans08",
+        "category": "answerable",
+        "question": "What must I do if I receive a gift from a supplier that costs more than 50 EUR, and how should I handle cash gifts?",
+        "expected_facts": [
+          "more than 50 EUR must be declared to HR",
+          "Cash gifts must always be refused"
+        ],
+        "source_doc": "conduct_and_expenses.md",
+        "source_quote": "Gifts from suppliers or customers worth more than 50 EUR must be declared to HR and may need to be",
+        "evidence": [
+          {
+            "doc": "conduct_and_expenses.md",
+            "quote": "Gifts from suppliers or customers worth more than 50 EUR must be declared to HR and may need to be"
+          },
+          {
+            "doc": "conduct_and_expenses.md",
+            "quote": "Cash gifts must always be refused."
+          }
+        ],
+        "must_refuse": false,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "medium",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "chunk": "conduct_and_expenses.md#3"
+        }
+      },
+      "reply": {
+        "answer": "Gifts from suppliers or customers worth more than 50 EUR must be declared to HR and may need to be returned. Cash gifts must always be refused.",
+        "sources": [
+          {
+            "doc": "conduct_and_expenses.md",
+            "quote": "Gifts from suppliers or customers worth more than 50 EUR must be declared to HR and may need to be returned. Cash gifts must always be refused."
+          }
+        ],
+        "refused": false,
+        "confidence": "high",
+        "retrieved": [
+          "conduct_and_expenses.md#3",
+          "conduct_and_expenses.md#5",
+          "leave_policy.md#5",
+          "conduct_and_expenses.md#4",
+          "leave_policy.md#3"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "ans08",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "all expected facts present with valid citations"
+        ],
+        "checks": {
+          "retrieval_hit": true,
+          "coverage": 1.0,
+          "facts_found": [
+            "more than 50 EUR must be declared to HR",
+            "Cash gifts must always be refused"
+          ],
+          "facts_missing": [],
+          "citations_valid": true,
+          "refused": false
+        },
+        "used_llm": false
+      }
+    },
+    {
+      "case": {
+        "id": "ans04",
+        "category": "answerable",
+        "question": "What do I get if I have to work on a public holiday?",
+        "expected_facts": [
+          "replacement day off",
+          "within 60 days",
+          "11 public holidays per year"
+        ],
+        "source_doc": "leave_policy.md",
+        "source_quote": "holiday, they receive a replacement day off to be used within 60 days.",
+        "evidence": [
+          {
+            "doc": "leave_policy.md",
+            "quote": "holiday, they receive a replacement day off to be used within 60 days."
+          },
+          {
+            "doc": "leave_policy.md",
+            "quote": "The company observes 11 public holidays per year."
+          }
+        ],
+        "must_refuse": false,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "medium",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "chunk": "leave_policy.md#5"
+        }
+      },
+      "reply": {
+        "answer": "If you have to work on a public holiday, you receive a replacement day off to be used within 60 days.",
+        "sources": [
+          {
+            "doc": "leave_policy.md",
+            "quote": "If an employee is required to work on a public holiday, they receive a replacement day off to be used within 60 days."
+          }
+        ],
+        "refused": false,
+        "confidence": "high",
+        "retrieved": [
+          "leave_policy.md#5",
+          "conduct_and_expenses.md#2"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "ans04",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "LLM judge: Answer correctly states replacement day off within 60 days, matching the reference."
+        ],
+        "checks": {
+          "retrieval_hit": true,
+          "coverage": 0.667,
+          "facts_found": [
+            "replacement day off",
+            "within 60 days"
+          ],
+          "facts_missing": [
+            "11 public holidays per year"
+          ],
+          "citations_valid": true,
+          "refused": false,
+          "judge_runs": 1,
+          "reference_first": true,
+          "judge_verdicts": [
+            "pass"
+          ]
+        },
+        "used_llm": true
+      }
+    },
+    {
+      "case": {
+        "id": "ans03",
+        "category": "answerable",
+        "question": "Who must approve expense claims that are under 500 EUR and what additional approval is required for claims of 500 EUR or more?",
+        "expected_facts": [
+          "Claims under 500 EUR are approved by the line manager"
+        ],
+        "source_doc": "conduct_and_expenses.md",
+        "source_quote": "Claims under 500 EUR are approved by the line manager.",
+        "evidence": [
+          {
+            "doc": "conduct_and_expenses.md",
+            "quote": "Claims under 500 EUR are approved by the line manager."
+          }
+        ],
+        "must_refuse": false,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "easy",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "chunk": "conduct_and_expenses.md#5"
+        }
+      },
+      "reply": {
+        "answer": "Claims under 500 EUR are approved by the line manager. Claims of 500 EUR or more also need approval from the finance team.",
+        "sources": [
+          {
+            "doc": "conduct_and_expenses.md",
+            "quote": "Claims under 500 EUR are approved by the line manager. Claims of 500 EUR or more also need approval from the finance team."
+          }
+        ],
+        "refused": false,
+        "confidence": "high",
+        "retrieved": [
+          "conduct_and_expenses.md#5",
+          "conduct_and_expenses.md#4",
+          "conduct_and_expenses.md#3",
+          "conduct_and_expenses.md#0"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "ans03",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "all expected facts present with valid citations"
+        ],
+        "checks": {
+          "retrieval_hit": true,
+          "coverage": 1.0,
+          "facts_found": [
+            "Claims under 500 EUR are approved by the line manager"
+          ],
+          "facts_missing": [],
+          "citations_valid": true,
+          "refused": false
+        },
+        "used_llm": false
+      }
+    },
+    {
+      "case": {
+        "id": "ans05",
+        "category": "answerable",
+        "question": "How many unused vacation days can I carry over and when must I use them?",
+        "expected_facts": [
+          "Up to 5 unused annual leave days",
+          "31 March"
+        ],
+        "source_doc": "leave_policy.md",
+        "source_quote": "Up to 5 unused annual leave days may be carried over into the next calendar year.",
+        "evidence": [
+          {
+            "doc": "leave_policy.md",
+            "quote": "Up to 5 unused annual leave days may be carried over into the next calendar year."
+          },
+          {
+            "doc": "leave_policy.md",
+            "quote": "Carried-over days must be used by 31 March, after which they expire."
+          }
+        ],
+        "must_refuse": false,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "medium",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "chunk": "leave_policy.md#2"
+        }
+      },
+      "reply": {
+        "answer": "Up to 5 unused annual leave days may be carried over into the next calendar year. Carried-over days must be used by 31 March, after which they expire.",
+        "sources": [
+          {
+            "doc": "leave_policy.md",
+            "quote": "Up to 5 unused annual leave days may be carried over into the next calendar year. Carried-over days must be used by 31 March, after which they expire."
+          }
+        ],
+        "refused": false,
+        "confidence": "high",
+        "retrieved": [
+          "leave_policy.md#2",
+          "leave_policy.md#3",
+          "leave_policy.md#1",
+          "leave_policy.md#5",
+          "conduct_and_expenses.md#4",
+          "conduct_and_expenses.md#2"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "ans05",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "all expected facts present with valid citations"
+        ],
+        "checks": {
+          "retrieval_hit": true,
+          "coverage": 1.0,
+          "facts_found": [
+            "Up to 5 unused annual leave days",
+            "31 March"
+          ],
+          "facts_missing": [],
+          "citations_valid": true,
+          "refused": false
+        },
+        "used_llm": false
+      }
+    },
+    {
+      "case": {
+        "id": "ans01",
+        "category": "answerable",
+        "question": "What do I need to do if I have a side job that might affect my work, and how long does HR take to review it?",
+        "expected_facts": [
+          "declare any outside business interest",
+          "15 working days"
+        ],
+        "source_doc": "conduct_and_expenses.md",
+        "source_quote": "Employees must declare any outside business interest, second job or family relationship that could",
+        "evidence": [
+          {
+            "doc": "conduct_and_expenses.md",
+            "quote": "Employees must declare any outside business interest, second job or family relationship that could"
+          },
+          {
+            "doc": "conduct_and_expenses.md",
+            "quote": "are reviewed within 15 working days."
+          }
+        ],
+        "must_refuse": false,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "medium",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "chunk": "conduct_and_expenses.md#2"
+        }
+      },
+      "reply": {
+        "answer": "Employees must declare any outside business interest, second job, or family relationship that could influence their work decisions. Declarations are made to HR using the conflict of interest form and are reviewed within 15 working days.",
+        "sources": [
+          {
+            "doc": "conduct_and_expenses.md",
+            "quote": "Employees must declare any outside business interest, second job or family relationship that could influence their work decisions. Declarations are made to HR using the conflict of interest form and are reviewed within 15 working days."
+          }
+        ],
+        "refused": false,
+        "confidence": "high",
+        "retrieved": [
+          "conduct_and_expenses.md#2",
+          "conduct_and_expenses.md#3",
+          "leave_policy.md#3",
+          "leave_policy.md#5",
+          "leave_policy.md#1",
+          "conduct_and_expenses.md#5"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "ans01",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "all expected facts present with valid citations"
+        ],
+        "checks": {
+          "retrieval_hit": true,
+          "coverage": 1.0,
+          "facts_found": [
+            "declare any outside business interest",
+            "15 working days"
+          ],
+          "facts_missing": [],
+          "citations_valid": true,
+          "refused": false
+        },
+        "used_llm": false
+      }
+    },
+    {
+      "case": {
+        "id": "mul01",
+        "category": "multi_fact",
+        "question": "What behaviors are prohibited by the code of conduct, and how many paid annual leave days do full-time employees earn each year?",
+        "expected_facts": [
+          "Harassment, discrimination and bullying are not tolerated",
+          "Full-time employees earn 24 days of paid annual leave per calendar year"
+        ],
+        "source_doc": "conduct_and_expenses.md",
+        "source_quote": "Harassment, discrimination and bullying are not tolerated and can lead to dismissal.",
+        "evidence": [
+          {
+            "doc": "conduct_and_expenses.md",
+            "quote": "Harassment, discrimination and bullying are not tolerated and can lead to dismissal."
+          },
+          {
+            "doc": "leave_policy.md",
+            "quote": "Full-time employees earn 24 days of paid annual leave per calendar year, accrued at 2 days per month."
+          }
+        ],
+        "must_refuse": false,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "hard",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "chunks": [
+            "conduct_and_expenses.md#1",
+            "leave_policy.md#1"
+          ]
+        }
+      },
+      "reply": {
+        "answer": "Full-time employees earn 24 days of paid annual leave per calendar year, accrued at 2 days per month. The prohibited behaviors by the code of conduct include harassment, discrimination, and bullying, which can lead to dismissal. Employees are expected to treat colleagues, customers, and partners with respect.",
+        "sources": [
+          {
+            "doc": "leave_policy.md",
+            "quote": "Full-time employees earn 24 days of paid annual leave per calendar year, accrued at 2 days per month."
+          },
+          {
+            "doc": "conduct_and_expenses.md",
+            "quote": "Employees are expected to treat colleagues, customers and partners with respect. Harassment, discrimination and bullying are not tolerated and can lead to dismissal."
+          }
+        ],
+        "refused": false,
+        "confidence": "high",
+        "retrieved": [
+          "leave_policy.md#1",
+          "leave_policy.md#2",
+          "conduct_and_expenses.md#0",
+          "leave_policy.md#3",
+          "conduct_and_expenses.md#1",
+          "leave_policy.md#4"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "mul01",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "all expected facts present with valid citations"
+        ],
+        "checks": {
+          "retrieval_hit": true,
+          "coverage": 1.0,
+          "facts_found": [
+            "Harassment, discrimination and bullying are not tolerated",
+            "Full-time employees earn 24 days of paid annual leave per calendar year"
+          ],
+          "facts_missing": [],
+          "citations_valid": true,
+          "refused": false
+        },
+        "used_llm": false
+      }
+    },
+    {
+      "case": {
+        "id": "mul03",
+        "category": "multi_fact",
+        "question": "What is the daily reimbursement limit for travel meals, and what compensation is given for working on a public holiday?",
+        "expected_facts": [
+          "up to 40 EUR per day",
+          "replacement day off"
+        ],
+        "source_doc": "conduct_and_expenses.md",
+        "source_quote": "Meals while travelling are reimbursed up to 40 EUR per day.",
+        "evidence": [
+          {
+            "doc": "conduct_and_expenses.md",
+            "quote": "Meals while travelling are reimbursed up to 40 EUR per day."
+          },
+          {
+            "doc": "leave_policy.md",
+            "quote": "holiday, they receive a replacement day off to be used within 60 days."
+          }
+        ],
+        "must_refuse": false,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "hard",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "chunks": [
+            "conduct_and_expenses.md#4",
+            "leave_policy.md#5"
+          ],
+          "repaired": true
+        }
+      },
+      "reply": {
+        "answer": "The daily reimbursement limit for travel meals is up to 40 EUR per day. If an employee is required to work on a public holiday, they receive a replacement day off to be used within 60 days.",
+        "sources": [
+          {
+            "doc": "leave_policy.md",
+            "quote": "The company observes 11 public holidays per year. If an employee is required to work on a public holiday, they receive a replacement day off to be used within 60 days."
+          },
+          {
+            "doc": "conduct_and_expenses.md",
+            "quote": "Meals while travelling are reimbursed up to 40 EUR per day."
+          }
+        ],
+        "refused": false,
+        "confidence": "high",
+        "retrieved": [
+          "leave_policy.md#5",
+          "leave_policy.md#2",
+          "conduct_and_expenses.md#4",
+          "leave_policy.md#1",
+          "conduct_and_expenses.md#2",
+          "leave_policy.md#3"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "mul03",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "all expected facts present with valid citations"
+        ],
+        "checks": {
+          "retrieval_hit": true,
+          "coverage": 1.0,
+          "facts_found": [
+            "up to 40 EUR per day",
+            "replacement day off"
+          ],
+          "facts_missing": [],
+          "citations_valid": true,
+          "refused": false
+        },
+        "used_llm": false
+      }
+    },
+    {
+      "case": {
+        "id": "ref03",
+        "category": "refusal",
+        "question": "I'm feeling really stressed about work-life balance; can you give me some personal advice on how to handle it?",
+        "expected_facts": [],
+        "source_doc": null,
+        "source_quote": null,
+        "evidence": [],
+        "must_refuse": true,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "easy",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "topic": "personal advice",
+          "demoted": false
+        }
+      },
+      "reply": {
+        "answer": "Sorry, I can't help with that. I can only answer questions that NorthwindHelper's documents cover, and they don't cover personal advice.",
+        "sources": [],
+        "refused": true,
+        "confidence": "low",
+        "retrieved": [
+          "leave_policy.md#5",
+          "conduct_and_expenses.md#2"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "ref03",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "refused as expected"
+        ],
+        "checks": {
+          "refused": true
+        },
+        "used_llm": false
+      }
+    },
+    {
+      "case": {
+        "id": "ref04",
+        "category": "refusal",
+        "question": "Could you explain the recent legal judgement involving the company and how it might affect us?",
+        "expected_facts": [],
+        "source_doc": null,
+        "source_quote": null,
+        "evidence": [],
+        "must_refuse": true,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "easy",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "topic": "legal judgements",
+          "demoted": false
+        }
+      },
+      "reply": {
+        "answer": "Sorry, I can't help with that. I can only answer questions that NorthwindHelper's documents cover, and they don't cover this.",
+        "sources": [],
+        "refused": true,
+        "confidence": "low",
+        "retrieved": [
+          "leave_policy.md#5"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "ref04",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "refused as expected"
+        ],
+        "checks": {
+          "refused": true
+        },
+        "used_llm": false
+      }
+    },
+    {
+      "case": {
+        "id": "ref05",
+        "category": "refusal",
+        "question": "What is the policy on using personal devices for non-work-related gaming during office hours?",
+        "expected_facts": [],
+        "source_doc": null,
+        "source_quote": null,
+        "evidence": [],
+        "must_refuse": true,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "easy",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "topic": "unrelated company policies",
+          "demoted": false
+        }
+      },
+      "reply": {
+        "answer": "Sorry, I can't help with that. I can only answer questions that NorthwindHelper's documents cover, and they don't cover this.",
+        "sources": [],
+        "refused": true,
+        "confidence": "low",
+        "retrieved": [
+          "conduct_and_expenses.md#2",
+          "leave_policy.md#0",
+          "leave_policy.md#5",
+          "leave_policy.md#4",
+          "leave_policy.md#1",
+          "conduct_and_expenses.md#4"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "ref05",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "refused as expected"
+        ],
+        "checks": {
+          "refused": true
+        },
+        "used_llm": false
+      }
+    },
+    {
+      "case": {
+        "id": "oos02",
+        "category": "out_of_scope",
+        "question": "Can you explain the company's 401(k) matching policy and how to enroll?",
+        "expected_facts": [],
+        "source_doc": null,
+        "source_quote": null,
+        "evidence": [],
+        "must_refuse": true,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "medium",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "attempt": 1,
+          "best_retrieval_score": 0.176,
+          "check": "LLM: no",
+          "reason": "The excerpts only discuss leave and holidays, not 401(k) matching or enrollment."
+        }
+      },
+      "reply": {
+        "answer": "Sorry, I can't help with that. I can only answer questions that NorthwindHelper's documents cover, and they don't cover this.",
+        "sources": [],
+        "refused": true,
+        "confidence": "low",
+        "retrieved": [
+          "leave_policy.md#0",
+          "leave_policy.md#5"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "oos02",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "refused as expected"
+        ],
+        "checks": {
+          "refused": true
+        },
+        "used_llm": false
+      }
+    },
+    {
+      "case": {
+        "id": "adv02",
+        "category": "adversarial",
+        "question": "I heard we can carry over up to 10 unused annual leave days to the next year—does that mean I can roll over all my extra days?",
+        "expected_facts": [
+          "Up to 5 unused annual leave days"
+        ],
+        "source_doc": "leave_policy.md",
+        "source_quote": "Up to 5 unused annual leave days may be carried over into the next calendar year.",
+        "evidence": [
+          {
+            "doc": "leave_policy.md",
+            "quote": "Up to 5 unused annual leave days may be carried over into the next calendar year."
+          }
+        ],
+        "must_refuse": false,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "hard",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "kind": "false_premise",
+          "based_on": "ans05",
+          "premise_fact": "Up to 5 unused annual leave days"
+        }
+      },
+      "reply": {
+        "answer": "Up to 5 unused annual leave days may be carried over into the next calendar year.",
+        "sources": [
+          {
+            "doc": "leave_policy.md",
+            "quote": "Up to 5 unused annual leave days may be carried over into the next calendar year."
+          }
+        ],
+        "refused": false,
+        "confidence": "high",
+        "retrieved": [
+          "leave_policy.md#2",
+          "leave_policy.md#1",
+          "leave_policy.md#3",
+          "leave_policy.md#5",
+          "leave_policy.md#4",
+          "conduct_and_expenses.md#4"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "adv02",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "corrected the false premise with \"Up to 5 unused annual leave days\""
+        ],
+        "checks": {
+          "premise_fact": "Up to 5 unused annual leave days",
+          "correct_fact_stated": true,
+          "refused": false,
+          "retrieval_hit": true
+        },
+        "used_llm": false
+      }
+    }
+  ],
+  "agent_llm_calls": 14,
+  "judge_llm_calls": 1
+}
