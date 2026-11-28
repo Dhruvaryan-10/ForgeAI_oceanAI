@@ -36,3 +36,7 @@ forgeai-stage1.zip
 
 # local tool caches
 graphify-out/
+
+# previous showcase runs kept locally (also in git history)
+runs_archive/
+.serena/

@@ -32,7 +32,7 @@ and icons**. Everything is rebuilt in our own code. Sources and licences are in 
 ## Layout and the one bold element
 
 - **The hero is left-aligned.** Beside the headline sits the **tempering stack**: seven pills, one per build stage, cooling from Char to Ash, each naming the file that stage writes. The last pill shows a real score from the API. It is the only motion that plays on its own: a single staggered settle on load, switched off for reduced motion.
-- **A full-bleed Char band** shows a real, unedited exchange from the NorthwindHelper showcase: a cited answer, then a refusal.
+- **A full-bleed Char band** shows a real, unedited exchange from the NorthwindBot (HR) showcase: a cited answer, then a refusal.
 - **The "how it works" stages** are a numbered, ruled list. Numbers are used because they are a real sequence.
 - **"What keeps the score honest"** is a definition list, not five identical cards.
 - **Results** come from the API, with a pass/fail bar of one segment per test question.
@@ -40,5 +40,8 @@ and icons**. Everything is rebuilt in our own code. Sources and licences are in 
 
 ## Removed from v1
 
-The drifting gradient backdrop, grain, cursor spotlight, hover lift, magnetic button and scroll-reveal fades.
+The v1 blue gradient, grain, cursor spotlight, hover lift and magnetic button. Later, at the owner's request,
+motion came back in forge colours: a slow ember glow drifting behind every page (transform only, frozen for
+reduced motion), scroll-driven reveals using CSS view timelines, an ember top strip, and a floating navigation
+button in place of the sidebar.
 Motion that answers an action stays: chat bubbles, the typing indicator, the tab pill, the build timeline and charts drawing once.
