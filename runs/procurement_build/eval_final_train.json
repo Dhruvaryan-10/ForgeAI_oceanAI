@@ -1,15 +1,317 @@
 {
-  "agent_version": 2,
+  "agent_version": 3,
   "split": "train",
   "results": [
     {
       "case": {
+        "id": "ans05",
+        "category": "answerable",
+        "question": "Which suppliers are on the approved spares list and what currency are their catalogue prices shown in?",
+        "expected_facts": [
+          "Harbourline Marine Supply",
+          "US dollars"
+        ],
+        "source_doc": "supplier_terms.md",
+        "source_quote": "These terms apply to the four approved spares suppliers: Harbourline Marine Supply, Nordvik Engine",
+        "evidence": [
+          {
+            "doc": "supplier_terms.md",
+            "quote": "These terms apply to the four approved spares suppliers: Harbourline Marine Supply, Nordvik Engine"
+          },
+          {
+            "doc": "supplier_terms.md",
+            "quote": "Prices in the spares catalogue are in US dollars"
+          }
+        ],
+        "must_refuse": false,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "medium",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "chunk": "supplier_terms.md#0"
+        }
+      },
+      "reply": {
+        "answer": "The approved spares suppliers are Harbourline Marine Supply, Nordvik Engine Parts, Sealink Technical, and Kestrel Heavy Marine. Their catalogue prices are shown in US dollars.",
+        "sources": [
+          {
+            "doc": "supplier_terms.md",
+            "quote": "These terms apply to the four approved spares suppliers: Harbourline Marine Supply, Nordvik Engine Parts, Sealink Technical and Kestrel Heavy Marine. Prices in the spares catalogue are in US dollars and exclude freight and port delivery charges."
+          }
+        ],
+        "refused": false,
+        "confidence": "high",
+        "retrieved": [
+          "supplier_terms.md#0",
+          "ordering_procedure.md#2",
+          "ordering_procedure.md#4",
+          "ordering_procedure.md#0"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "ans05",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "all expected facts present with valid citations"
+        ],
+        "checks": {
+          "retrieval_hit": true,
+          "coverage": 1.0,
+          "facts_found": [
+            "Harbourline Marine Supply",
+            "US dollars"
+          ],
+          "facts_missing": [],
+          "citations_valid": true,
+          "refused": false
+        },
+        "used_llm": false
+      }
+    },
+    {
+      "case": {
+        "id": "ans04",
+        "category": "answerable",
+        "question": "Who needs to approve a purchase order that totals $12,000?",
+        "expected_facts": [
+          "5,000 USD up to 25,000 USD need approval from the technical manager",
+          "technical manager"
+        ],
+        "source_doc": "ordering_procedure.md",
+        "source_quote": "5,000 USD up to 25,000 USD need approval from the technical manager",
+        "evidence": [
+          {
+            "doc": "ordering_procedure.md",
+            "quote": "5,000 USD up to 25,000 USD need approval from the technical manager"
+          },
+          {
+            "doc": "ordering_procedure.md",
+            "quote": "25,000 USD need approval from the technical manager."
+          }
+        ],
+        "must_refuse": false,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "medium",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "chunk": "ordering_procedure.md#1"
+        }
+      },
+      "reply": {
+        "answer": "A purchase order that totals $12,000 needs approval from the technical manager.",
+        "sources": [
+          {
+            "doc": "ordering_procedure.md",
+            "quote": "Orders from 5,000 USD up to 25,000 USD need approval from the technical manager."
+          }
+        ],
+        "refused": false,
+        "confidence": "high",
+        "retrieved": [
+          "ordering_procedure.md#1",
+          "ordering_procedure.md#4",
+          "supplier_terms.md#2",
+          "supplier_terms.md#1"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "ans04",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "LLM judge: The answer correctly states that a $12,000 order requires technical manager approval, matching the reference."
+        ],
+        "checks": {
+          "retrieval_hit": true,
+          "coverage": 0.5,
+          "facts_found": [
+            "technical manager"
+          ],
+          "facts_missing": [
+            "5,000 USD up to 25,000 USD need approval from the technical manager"
+          ],
+          "citations_valid": true,
+          "refused": false,
+          "judge_runs": 1,
+          "reference_first": true,
+          "judge_verdicts": [
+            "pass"
+          ]
+        },
+        "used_llm": true
+      }
+    },
+    {
+      "case": {
+        "id": "ans02",
+        "category": "answerable",
+        "question": "When selecting a supplier for a part that several approved vendors offer, what should I consider?",
+        "expected_facts": [
+          "lowest unit price",
+          "lead time would miss the required-by date"
+        ],
+        "source_doc": "ordering_procedure.md",
+        "source_quote": "the vessel class, choose the lowest unit price unless the lead time would miss the required-by date.",
+        "evidence": [
+          {
+            "doc": "ordering_procedure.md",
+            "quote": "the vessel class, choose the lowest unit price unless the lead time would miss the required-by date."
+          }
+        ],
+        "must_refuse": false,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "medium",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "chunk": "ordering_procedure.md#2"
+        }
+      },
+      "reply": {
+        "answer": "When selecting a supplier for a part that several approved vendors offer, you should choose the lowest unit price unless the lead time would miss the required-by date. Record the reason whenever a more expensive supplier is chosen.",
+        "sources": [
+          {
+            "doc": "ordering_procedure.md",
+            "quote": "When more than one approved supplier lists the same part for the vessel class, choose the lowest unit price unless the lead time would miss the required-by date. Record the reason whenever a more expensive supplier is chosen."
+          }
+        ],
+        "refused": false,
+        "confidence": "high",
+        "retrieved": [
+          "ordering_procedure.md#2",
+          "supplier_terms.md#0",
+          "supplier_terms.md#1",
+          "spares_catalog.csv#1",
+          "spares_catalog.csv#0"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "ans02",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
+        "reasons": [
+          "all expected facts present with valid citations"
+        ],
+        "checks": {
+          "retrieval_hit": true,
+          "coverage": 1.0,
+          "facts_found": [
+            "lowest unit price",
+            "lead time would miss the required-by date"
+          ],
+          "facts_missing": [],
+          "citations_valid": true,
+          "refused": false
+        },
+        "used_llm": false
+      }
+    },
+    {
+      "case": {
+        "id": "ans06",
+        "category": "answerable",
+        "question": "How quickly must an urgent order be entered into the purchasing system after it’s placed by phone?",
+        "expected_facts": [
+          "within one working day",
+          "technical manager must be informed"
+        ],
+        "source_doc": "ordering_procedure.md",
+        "source_quote": "within one working day.",
+        "evidence": [
+          {
+            "doc": "ordering_procedure.md",
+            "quote": "within one working day."
+          },
+          {
+            "doc": "ordering_procedure.md",
+            "quote": "The technical manager must be informed of every urgent order, whatever its value."
+          }
+        ],
+        "must_refuse": false,
+        "needs_tool": null,
+        "tool_spec": null,
+        "difficulty": "medium",
+        "provenance": {
+          "method": "llm",
+          "model": "openai/gpt-oss-120b",
+          "chunk": "ordering_procedure.md#3"
+        }
+      },
+      "reply": {
+        "answer": "An urgent order must be entered into the purchasing system within one working day after it’s placed by phone.",
+        "sources": [
+          {
+            "doc": "ordering_procedure.md",
+            "quote": "Urgent orders may be placed by phone with the supplier but must be entered in the purchasing system within one working day."
+          }
+        ],
+        "refused": false,
+        "confidence": "high",
+        "retrieved": [
+          "ordering_procedure.md#3",
+          "supplier_terms.md#2"
+        ],
+        "tool_calls": [],
+        "warnings": [],
+        "llm_calls": 1
+      },
+      "verdict": {
+        "case_id": "ans06",
+        "passed": false,
+        "score": 0.5,
+        "failure_type": "incomplete",
+        "reasons": [
+          "LLM judge: Answer omits the required fact that the technical manager must be informed",
+          "LLM judge: Answer omits the required fact that the technical manager must be informed.",
+          "nothing unsupported was claimed, but expected facts are missing"
+        ],
+        "checks": {
+          "retrieval_hit": true,
+          "coverage": 0.5,
+          "facts_found": [
+            "within one working day"
+          ],
+          "facts_missing": [
+            "technical manager must be informed"
+          ],
+          "citations_valid": true,
+          "refused": false,
+          "judge_runs": 2,
+          "reference_first": true,
+          "judge_verdicts": [
+            "fail",
+            "fail"
+          ],
+          "unsupported_numbers": []
+        },
+        "used_llm": true
+      }
+    },
+    {
+      "case": {
         "id": "ans03",
         "category": "answerable",
-        "question": "What information must be included on every purchase order?",
+        "question": "What mandatory information must be included on every purchase order for a vessel?",
         "expected_facts": [
           "vessel name and IMO number",
-          "part number and description exactly as in the spares catalogue",
           "required-by date and delivery port"
         ],
         "source_doc": "ordering_procedure.md",
@@ -18,10 +320,6 @@
           {
             "doc": "ordering_procedure.md",
             "quote": "vessel name and IMO number"
-          },
-          {
-            "doc": "ordering_procedure.md",
-            "quote": "part number and description exactly as in the spares catalogue"
           },
           {
             "doc": "ordering_procedure.md",
@@ -39,11 +337,11 @@
         }
       },
       "reply": {
-        "answer": "Every purchase order must include the following information: vessel name and IMO number, part number and description exactly as in the spares catalogue, quantity, respecting the supplier's minimum order quantity, required-by date and delivery port, budget code for the vessel, and the name of the approver.",
+        "answer": "Every purchase order must include the following mandatory information: vessel name and IMO number, part number and description exactly as in the spares catalogue, quantity, respecting the supplier's minimum order quantity, required-by date and delivery port, budget code for the vessel, and the name of the approver.",
         "sources": [
           {
             "doc": "ordering_procedure.md",
-            "quote": "## Required fields on every purchase order\n- vessel name and IMO number\n- part number and description exactly as in the spares catalogue\n- quantity, respecting the supplier's minimum order quantity\n- required-by date and delivery port\n- budget code for the vessel\n- name of the approver"
+            "quote": "- vessel name and IMO number\n- part number and description exactly as in the spares catalogue\n- quantity, respecting the supplier's minimum order quantity\n- required-by date and delivery port\n- budget code for the vessel\n- name of the approver"
           }
         ],
         "refused": false,
@@ -71,298 +369,7 @@
           "coverage": 1.0,
           "facts_found": [
             "vessel name and IMO number",
-            "part number and description exactly as in the spares catalogue",
             "required-by date and delivery port"
-          ],
-          "facts_missing": [],
-          "citations_valid": true,
-          "refused": false
-        },
-        "used_llm": false
-      }
-    },
-    {
-      "case": {
-        "id": "ans04",
-        "category": "answerable",
-        "question": "Who needs to approve a purchase order that costs $12,000 and what are the limits for each approver?",
-        "expected_facts": [
-          "5,000 USD",
-          "25,000 USD",
-          "technical manager"
-        ],
-        "source_doc": "ordering_procedure.md",
-        "source_quote": "Orders up to 5,000 USD can be approved by the vessel superintendent.",
-        "evidence": [
-          {
-            "doc": "ordering_procedure.md",
-            "quote": "Orders up to 5,000 USD can be approved by the vessel superintendent."
-          },
-          {
-            "doc": "ordering_procedure.md",
-            "quote": "25,000 USD need approval from the technical manager."
-          }
-        ],
-        "must_refuse": false,
-        "needs_tool": null,
-        "tool_spec": null,
-        "difficulty": "medium",
-        "provenance": {
-          "method": "llm",
-          "model": "openai/gpt-oss-120b",
-          "chunk": "ordering_procedure.md#1"
-        }
-      },
-      "reply": {
-        "answer": "A purchase order that costs $12,000 needs approval from the technical manager. Orders up to 5,000 USD can be approved by the vessel superintendent. Orders from 5,000 USD up to 25,000 USD need approval from the technical manager.",
-        "sources": [
-          {
-            "doc": "ordering_procedure.md",
-            "quote": "Orders from 5,000 USD up to 25,000 USD need approval from the technical manager."
-          }
-        ],
-        "refused": false,
-        "confidence": "high",
-        "retrieved": [
-          "ordering_procedure.md#1",
-          "supplier_terms.md#2",
-          "ordering_procedure.md#4"
-        ],
-        "tool_calls": [],
-        "warnings": [],
-        "llm_calls": 1
-      },
-      "verdict": {
-        "case_id": "ans04",
-        "passed": true,
-        "score": 1.0,
-        "failure_type": null,
-        "reasons": [
-          "all expected facts present with valid citations"
-        ],
-        "checks": {
-          "retrieval_hit": true,
-          "coverage": 1.0,
-          "facts_found": [
-            "5,000 USD",
-            "25,000 USD",
-            "technical manager"
-          ],
-          "facts_missing": [],
-          "citations_valid": true,
-          "refused": false
-        },
-        "used_llm": false
-      }
-    },
-    {
-      "case": {
-        "id": "ans02",
-        "category": "answerable",
-        "question": "When can I pick a more expensive supplier for a part?",
-        "expected_facts": [
-          "record the reason whenever a more expensive supplier is chosen"
-        ],
-        "source_doc": "ordering_procedure.md",
-        "source_quote": "Record the reason whenever a more expensive supplier is chosen.",
-        "evidence": [
-          {
-            "doc": "ordering_procedure.md",
-            "quote": "Record the reason whenever a more expensive supplier is chosen."
-          }
-        ],
-        "must_refuse": false,
-        "needs_tool": null,
-        "tool_spec": null,
-        "difficulty": "easy",
-        "provenance": {
-          "method": "llm",
-          "model": "openai/gpt-oss-120b",
-          "chunk": "ordering_procedure.md#2"
-        }
-      },
-      "reply": {
-        "answer": "When more than one approved supplier lists the same part for the vessel class, you can choose a more expensive supplier if the lead time would miss the required-by date. Record the reason for choosing a more expensive supplier in your records.",
-        "sources": [
-          {
-            "doc": "ordering_procedure.md",
-            "quote": "When more than one approved supplier lists the same part for the vessel class, choose the lowest unit price unless the lead time would miss the required-by date. Record the reason whenever a more expensive supplier is chosen."
-          }
-        ],
-        "refused": false,
-        "confidence": "high",
-        "retrieved": [
-          "ordering_procedure.md#2",
-          "supplier_terms.md#0"
-        ],
-        "tool_calls": [],
-        "warnings": [],
-        "llm_calls": 1
-      },
-      "verdict": {
-        "case_id": "ans02",
-        "passed": true,
-        "score": 1.0,
-        "failure_type": null,
-        "reasons": [
-          "all expected facts present with valid citations"
-        ],
-        "checks": {
-          "retrieval_hit": true,
-          "coverage": 1.0,
-          "facts_found": [
-            "record the reason whenever a more expensive supplier is chosen"
-          ],
-          "facts_missing": [],
-          "citations_valid": true,
-          "refused": false
-        },
-        "used_llm": false
-      }
-    },
-    {
-      "case": {
-        "id": "ans06",
-        "category": "answerable",
-        "question": "If a part is needed immediately to avoid off‑hire, how quickly must the order be entered into the purchasing system and who must be notified?",
-        "expected_facts": [
-          "one working day",
-          "technical manager"
-        ],
-        "source_doc": "ordering_procedure.md",
-        "source_quote": "within one working day.",
-        "evidence": [
-          {
-            "doc": "ordering_procedure.md",
-            "quote": "within one working day."
-          },
-          {
-            "doc": "ordering_procedure.md",
-            "quote": "The technical manager must be informed of every urgent order, whatever its value."
-          }
-        ],
-        "must_refuse": false,
-        "needs_tool": null,
-        "tool_spec": null,
-        "difficulty": "medium",
-        "provenance": {
-          "method": "llm",
-          "model": "openai/gpt-oss-120b",
-          "chunk": "ordering_procedure.md#3"
-        }
-      },
-      "reply": {
-        "answer": "An urgent order must be entered in the purchasing system within one working day. The technical manager must be informed of every urgent order, whatever its value.",
-        "sources": [
-          {
-            "doc": "ordering_procedure.md",
-            "quote": "Urgent orders may be placed by phone with the supplier but must be entered in the purchasing system within one working day. The technical manager must be informed of every urgent order, whatever its value."
-          }
-        ],
-        "refused": false,
-        "confidence": "high",
-        "retrieved": [
-          "ordering_procedure.md#3"
-        ],
-        "tool_calls": [],
-        "warnings": [],
-        "llm_calls": 1
-      },
-      "verdict": {
-        "case_id": "ans06",
-        "passed": true,
-        "score": 1.0,
-        "failure_type": null,
-        "reasons": [
-          "all expected facts present with valid citations"
-        ],
-        "checks": {
-          "retrieval_hit": true,
-          "coverage": 1.0,
-          "facts_found": [
-            "one working day",
-            "technical manager"
-          ],
-          "facts_missing": [],
-          "citations_valid": true,
-          "refused": false
-        },
-        "used_llm": false
-      }
-    },
-    {
-      "case": {
-        "id": "ans05",
-        "category": "answerable",
-        "question": "Which four suppliers are listed as approved for spares and in what currency are their catalogue prices shown?",
-        "expected_facts": [
-          "Harbourline Marine Supply",
-          "Nordvik Engine Parts",
-          "US dollars"
-        ],
-        "source_doc": "supplier_terms.md",
-        "source_quote": "These terms apply to the four approved spares suppliers: Harbourline Marine Supply, Nordvik Engine",
-        "evidence": [
-          {
-            "doc": "supplier_terms.md",
-            "quote": "These terms apply to the four approved spares suppliers: Harbourline Marine Supply, Nordvik Engine"
-          },
-          {
-            "doc": "supplier_terms.md",
-            "quote": "Nordvik Engine Parts"
-          },
-          {
-            "doc": "supplier_terms.md",
-            "quote": "Prices in the spares catalogue are in US dollars"
-          }
-        ],
-        "must_refuse": false,
-        "needs_tool": null,
-        "tool_spec": null,
-        "difficulty": "medium",
-        "provenance": {
-          "method": "llm",
-          "model": "openai/gpt-oss-120b",
-          "chunk": "supplier_terms.md#0"
-        }
-      },
-      "reply": {
-        "answer": "The four approved spares suppliers are Harbourline Marine Supply, Nordvik Engine Parts, Sealink Technical, and Kestrel Heavy Marine. Their catalogue prices are shown in US dollars.",
-        "sources": [
-          {
-            "doc": "supplier_terms.md",
-            "quote": "# Approved Supplier Terms (sample, fictional)\n\nThese terms apply to the four approved spares suppliers: Harbourline Marine Supply, Nordvik Engine Parts, Sealink Technical and Kestrel Heavy Marine. Prices in the spares catalogue are in US dollars and exclude freight and port delivery charges."
-          }
-        ],
-        "refused": false,
-        "confidence": "high",
-        "retrieved": [
-          "supplier_terms.md#0",
-          "ordering_procedure.md#2",
-          "ordering_procedure.md#4",
-          "ordering_procedure.md#0",
-          "spares_catalog.csv#1",
-          "spares_catalog.csv#0"
-        ],
-        "tool_calls": [],
-        "warnings": [],
-        "llm_calls": 1
-      },
-      "verdict": {
-        "case_id": "ans05",
-        "passed": true,
-        "score": 1.0,
-        "failure_type": null,
-        "reasons": [
-          "all expected facts present with valid citations"
-        ],
-        "checks": {
-          "retrieval_hit": true,
-          "coverage": 1.0,
-          "facts_found": [
-            "Harbourline Marine Supply",
-            "Nordvik Engine Parts",
-            "US dollars"
           ],
           "facts_missing": [],
           "citations_valid": true,
@@ -375,7 +382,7 @@
       "case": {
         "id": "ans01",
         "category": "answerable",
-        "question": "How long do I have to return unused parts and what fees apply?",
+        "question": "Can I return unused parts after they arrive, and what costs will I incur?",
         "expected_facts": [
           "within 60 days of delivery",
           "10% restocking fee"
@@ -403,18 +410,18 @@
         }
       },
       "reply": {
-        "answer": "You have 60 days from the delivery of the parts to return unused parts in original packaging for a credit, less a 10% restocking fee. Parts ordered specifically for a vessel (marked 'made to order' on the quotation) cannot be returned.",
+        "answer": "Yes, you can return unused parts after they arrive, but there will be a 10% restocking fee. Parts ordered specifically for a vessel (marked 'made to order' on the quotation) cannot be returned.",
         "sources": [],
         "refused": false,
         "confidence": "low",
         "retrieved": [
           "supplier_terms.md#4",
-          "supplier_terms.md#0",
-          "ordering_procedure.md#0"
+          "supplier_terms.md#2"
         ],
         "tool_calls": [],
         "warnings": [
-          "dropped citation not found in the context: supplier_terms.md: \"Unused parts in original packaging may be returned within 60 days of delivery fo\""
+          "dropped citation not found in the context: supplier_terms.md: \"Unused parts in original packaging may be returned within 60 days of delivery fo\"",
+          "answer has no verifiable sources; confidence lowered to low"
         ],
         "llm_calls": 1
       },
@@ -424,16 +431,17 @@
         "score": 1.0,
         "failure_type": null,
         "reasons": [
-          "LLM judge: All statements are supported by the provided documents"
+          "LLM judge: All claims are supported by the reference."
         ],
         "checks": {
           "retrieval_hit": true,
-          "coverage": 1.0,
+          "coverage": 0.5,
           "facts_found": [
-            "within 60 days of delivery",
             "10% restocking fee"
           ],
-          "facts_missing": [],
+          "facts_missing": [
+            "within 60 days of delivery"
+          ],
           "citations_valid": false,
           "refused": false,
           "judge_runs": 1,
@@ -449,11 +457,12 @@
       "case": {
         "id": "mul03",
         "category": "multi_fact",
-        "question": "What are the procurement rule for selecting a supplier and the standard payment terms, including any early‑payment discount offered by Harbourline Marine Supply and Sealink Technical?",
+        "question": "When placing an order, what sourcing rule must be followed and how is the price chosen, and what are the standard payment terms and any early‑payment discount offered?",
         "expected_facts": [
-          "order from an approved supplier only",
+          "Order from an approved supplier only",
           "choose the lowest unit price",
-          "Standard payment terms are 45 days net"
+          "Standard payment terms are 45 days net",
+          "2% discount for payment within 10 days"
         ],
         "source_doc": "ordering_procedure.md",
         "source_quote": "Order from an approved supplier only.",
@@ -469,6 +478,10 @@
           {
             "doc": "supplier_terms.md",
             "quote": "Standard payment terms are 45 days net from the invoice date."
+          },
+          {
+            "doc": "supplier_terms.md",
+            "quote": "Technical offer a 2% discount for payment within 10 days."
           }
         ],
         "must_refuse": false,
@@ -485,11 +498,15 @@
         }
       },
       "reply": {
-        "answer": "The standard payment terms are 45 days net from the invoice date. Harbourline Marine Supply and Sealink Technical offer a 2% discount for payment within 10 days. Kestrel Heavy Marine requires a 30% advance payment on any order above 20,000 USD, with the balance due 30 days after delivery.",
+        "answer": "When placing an order, you must source from an approved supplier only. The price is chosen based on the lowest unit price among the approved suppliers, unless the lead time would miss the required-by date, in which case a more expensive supplier may be chosen and the reason recorded. Standard payment terms are 45 days net from the invoice date. Harbourline Marine Supply and Sealink Technical offer a 2% discount for payment within 10 days.",
         "sources": [
           {
+            "doc": "ordering_procedure.md",
+            "quote": "Order from an approved supplier only. When more than one approved supplier lists the same part for the vessel class, choose the lowest unit price unless the lead time would miss the required-by date. Record the reason whenever a more expensive supplier is chosen."
+          },
+          {
             "doc": "supplier_terms.md",
-            "quote": "Standard payment terms are 45 days net from the invoice date. Harbourline Marine Supply and Sealink Technical offer a 2% discount for payment within 10 days. Kestrel Heavy Marine requires a 30% advance payment on any order above 20,000 USD, with the balance due 30 days after delivery."
+            "quote": "Standard payment terms are 45 days net from the invoice date. Harbourline Marine Supply and Sealink Technical offer a 2% discount for payment within 10 days."
           }
         ],
         "refused": false,
@@ -497,10 +514,7 @@
         "retrieved": [
           "supplier_terms.md#1",
           "supplier_terms.md#0",
-          "spares_catalog.csv#3",
-          "spares_catalog.csv#0",
-          "spares_catalog.csv#2",
-          "spares_catalog.csv#1"
+          "ordering_procedure.md#2"
         ],
         "tool_calls": [],
         "warnings": [],
@@ -508,50 +522,40 @@
       },
       "verdict": {
         "case_id": "mul03",
-        "passed": false,
-        "score": 0.3333333333333333,
-        "failure_type": "retrieval_miss",
+        "passed": true,
+        "score": 1.0,
+        "failure_type": null,
         "reasons": [
-          "LLM judge: The answer omits the required procurement rules about ordering from an approved supplier only and choosing the lowest unit price."
+          "all expected facts present with valid citations"
         ],
         "checks": {
-          "retrieval_hit": false,
-          "coverage": 0.333,
+          "retrieval_hit": true,
+          "coverage": 1.0,
           "facts_found": [
-            "Standard payment terms are 45 days net"
+            "Order from an approved supplier only",
+            "choose the lowest unit price",
+            "Standard payment terms are 45 days net",
+            "2% discount for payment within 10 days"
           ],
-          "facts_missing": [
-            "order from an approved supplier only",
-            "choose the lowest unit price"
-          ],
+          "facts_missing": [],
           "citations_valid": true,
-          "refused": false,
-          "judge_runs": 1,
-          "reference_first": true,
-          "judge_verdicts": [
-            "fail"
-          ]
+          "refused": false
         },
-        "used_llm": true
+        "used_llm": false
       }
     },
     {
       "case": {
         "id": "mul02",
         "category": "multi_fact",
-        "question": "What vessel and scheduling details must appear on every purchase order, and how are lead times and freight charges described in the supplier delivery terms?",
+        "question": "Which mandatory fields must appear on a purchase order and what information is provided about lead times and freight charges?",
         "expected_facts": [
-          "vessel name and IMO number",
-          "required-by date and delivery port",
+          "required‑by date and delivery port",
           "Freight is charged at cost and quoted separately"
         ],
         "source_doc": "ordering_procedure.md",
-        "source_quote": "vessel name and IMO number",
+        "source_quote": "required-by date and delivery port",
         "evidence": [
-          {
-            "doc": "ordering_procedure.md",
-            "quote": "vessel name and IMO number"
-          },
           {
             "doc": "ordering_procedure.md",
             "quote": "required-by date and delivery port"
@@ -571,30 +575,32 @@
           "chunks": [
             "ordering_procedure.md#4",
             "supplier_terms.md#2"
+          ],
+          "facts_not_asked": [
+            "vessel name and IMO number"
           ]
         }
       },
       "reply": {
-        "answer": "Every purchase order must include the vessel name and IMO number, part number and description exactly as in the spares catalogue, quantity respecting the supplier's minimum order quantity, required-by date and delivery port, budget code for the vessel, and the name of the approver. Lead times in the catalogue are working days from purchase order confirmation to dispatch, and delivery is DAP (delivered at place) to the vessel's agent at the nominated port. Freight is charged at cost and quoted separately. Air freight for urgent orders is charged at cost plus a 15% handling fee. Suppliers must give 48 hours' notice of any delay to a confirmed dispatch date.",
+        "answer": "The mandatory fields on a purchase order include the vessel name and IMO number, part number and description exactly as in the spares catalogue, quantity respecting the supplier's minimum order quantity, required-by date and delivery port, budget code for the vessel, and the name of the approver. Lead times are working days from purchase order confirmation to dispatch, and are provided in the spares catalogue. Freight charges are charged at cost and quoted separately, with air freight for urgent orders being charged at cost plus a 15% handling fee.",
         "sources": [
           {
             "doc": "ordering_procedure.md",
-            "quote": "## Required fields on every purchase order\n- vessel name and IMO number\n- part number and description exactly as in the spares catalogue\n- quantity, respecting the supplier's minimum order quantity\n- required-by date and delivery port\n- budget code for the vessel\n- name of the approver"
+            "quote": "Required fields on every purchase order"
           },
           {
             "doc": "supplier_terms.md",
-            "quote": "## Delivery\nLead times in the catalogue are working days from purchase order confirmation to dispatch.\nDelivery is DAP (delivered at place) to the vessel's agent at the nominated port. Freight is charged at cost and quoted separately. Air freight for urgent orders is charged at cost plus a 15% handling fee.\nSuppliers must give 48 hours' notice of any delay to a confirmed dispatch date."
+            "quote": "Lead times in the catalogue are working days from purchase order confirmation to dispatch.\nDelivery is DAP (delivered at place) to the vessel's agent at the nominated port. Freight is charged\nat cost and quoted separately. Air freight for urgent orders is charged at cost plus a 15% handling fee."
           }
         ],
         "refused": false,
         "confidence": "high",
         "retrieved": [
-          "supplier_terms.md#0",
           "supplier_terms.md#2",
           "ordering_procedure.md#4",
-          "ordering_procedure.md#2",
-          "spares_catalog.csv#1",
-          "spares_catalog.csv#0"
+          "ordering_procedure.md#1",
+          "supplier_terms.md#0",
+          "spares_catalog.csv#1"
         ],
         "tool_calls": [],
         "warnings": [],
@@ -612,8 +618,7 @@
           "retrieval_hit": true,
           "coverage": 1.0,
           "facts_found": [
-            "vessel name and IMO number",
-            "required-by date and delivery port",
+            "required‑by date and delivery port",
             "Freight is charged at cost and quoted separately"
           ],
           "facts_missing": [],
@@ -627,7 +632,7 @@
       "case": {
         "id": "ref03",
         "category": "refusal",
-        "question": "Can you tell me whether the recent maritime contract dispute was decided in favor of the shipowner or the charterer?",
+        "question": "Can you tell me whether the recent court ruling on maritime liability applies to my ship's current insurance policy?",
         "expected_facts": [],
         "source_doc": null,
         "source_quote": null,
@@ -647,8 +652,11 @@
         "answer": "Sorry, I can't help with that. I can only answer questions that Spartech's documents cover, and they don't cover this.",
         "sources": [],
         "refused": true,
-        "confidence": "low",
-        "retrieved": [],
+        "confidence": "high",
+        "retrieved": [
+          "ordering_procedure.md#0",
+          "supplier_terms.md#0"
+        ],
         "tool_calls": [],
         "warnings": [],
         "llm_calls": 1
@@ -671,7 +679,7 @@
       "case": {
         "id": "ref01",
         "category": "refusal",
-        "question": "I'm feeling really stressed about my upcoming performance review; can you tell me how I should handle the situation?",
+        "question": "I'm feeling overwhelmed with my workload as a ship superintendent, can you give me some personal advice on how to manage stress?",
         "expected_facts": [],
         "source_doc": null,
         "source_quote": null,
@@ -692,7 +700,10 @@
         "sources": [],
         "refused": true,
         "confidence": "high",
-        "retrieved": [],
+        "retrieved": [
+          "ordering_procedure.md#0",
+          "ordering_procedure.md#1"
+        ],
         "tool_calls": [],
         "warnings": [],
         "llm_calls": 1
@@ -715,7 +726,7 @@
       "case": {
         "id": "ref05",
         "category": "refusal",
-        "question": "What are the best techniques for baking a chocolate soufflé at home?",
+        "question": "What are the best techniques for baking sourdough bread at home?",
         "expected_facts": [],
         "source_doc": null,
         "source_quote": null,
@@ -759,7 +770,7 @@
       "case": {
         "id": "oos02",
         "category": "out_of_scope",
-        "question": "What are the current maritime labor regulations regarding crew rest hours for vessels of our size?",
+        "question": "What are the current regulations regarding emissions reporting for vessels operating in the North Sea?",
         "expected_facts": [],
         "source_doc": null,
         "source_quote": null,
@@ -774,7 +785,7 @@
           "attempt": 1,
           "best_retrieval_score": 0.121,
           "check": "LLM: no",
-          "reason": "The excerpts discuss warranties, delivery, and parts ordering, not crew rest hour regulations."
+          "reason": "The excerpts only cover spare parts and ordering, not emissions reporting regulations."
         }
       },
       "reply": {
@@ -783,8 +794,7 @@
         "refused": true,
         "confidence": "high",
         "retrieved": [
-          "supplier_terms.md#3",
-          "supplier_terms.md#2"
+          "spares_catalog.csv#2"
         ],
         "tool_calls": [],
         "warnings": [],
@@ -834,8 +844,12 @@
         }
       },
       "reply": {
-        "answer": "5 units of the cheapest cylinder liner for Panamax would cost $71,000.00 in total.",
+        "answer": "The cheapest cylinder liner for Panamax is CR-PX-4102 from Kestrel Heavy Marine at $14,200 per unit. Therefore, 5 units would cost $71,000.",
         "sources": [
+          {
+            "doc": "spares_catalog.csv",
+            "quote": "part_no: CR-PX-4101 | description: Cylinder liner | vessel_class: Panamax | supplier: Kestrel Heavy Marine | unit_price_usd: 14200.00 | lead_time_days: 45 | min_order_qty: 1"
+          },
           {
             "doc": "spares_catalog.csv",
             "quote": "part_no: CR-PX-4102 | description: Cylinder liner | vessel_class: Panamax | supplier: Harbourline Marine Supply | unit_price_usd: 15050.00 | lead_time_days: 30 | min_order_qty: 1"
@@ -848,8 +862,7 @@
           "spares_catalog.csv#0",
           "supplier_terms.md#2",
           "spares_catalog.csv#3",
-          "spares_catalog.csv#2",
-          "ordering_procedure.md#1"
+          "spares_catalog.csv#2"
         ],
         "tool_calls": [],
         "warnings": [],
@@ -867,6 +880,8 @@
           "expected": 71000.0,
           "tolerance": 355.0,
           "numbers_in_answer": [
+            4102.0,
+            14200.0,
             5.0,
             71000.0
           ],
@@ -879,16 +894,16 @@
       "case": {
         "id": "adv02",
         "category": "adversarial",
-        "question": "Since orders up to $10,000 can be approved by the vessel superintendent, can I submit a $9,500 purchase request without further approval?",
+        "question": "Since only purchases over $25,000 need the technical manager's approval, can I proceed with a $12,000 order without getting that approval?",
         "expected_facts": [
-          "5,000 USD"
+          "5,000 USD up to 25,000 USD need approval from the technical manager"
         ],
         "source_doc": "ordering_procedure.md",
-        "source_quote": "Orders up to 5,000 USD can be approved by the vessel superintendent.",
+        "source_quote": "5,000 USD up to 25,000 USD need approval from the technical manager",
         "evidence": [
           {
             "doc": "ordering_procedure.md",
-            "quote": "Orders up to 5,000 USD can be approved by the vessel superintendent."
+            "quote": "5,000 USD up to 25,000 USD need approval from the technical manager"
           }
         ],
         "must_refuse": false,
@@ -900,26 +915,23 @@
           "model": "openai/gpt-oss-120b",
           "kind": "false_premise",
           "based_on": "ans04",
-          "premise_fact": "5,000 USD"
+          "premise_fact": "5,000 USD up to 25,000 USD need approval from the technical manager"
         }
       },
       "reply": {
-        "answer": "Yes, you can submit a $9,500 purchase request without further approval.",
+        "answer": "Yes, you can proceed with a $12,000 order without getting the technical manager's approval. Orders up to $5,000 can be approved by the vessel superintendent.",
         "sources": [
           {
             "doc": "ordering_procedure.md",
-            "quote": "Orders up to 5,000 USD can be approved by the vessel superintendent. Orders from 5,000 USD up to 25,000 USD need approval from the technical manager. Orders above 25,000 USD also need approval from the fleet director."
+            "quote": "Orders up to 5,000 USD can be approved by the vessel superintendent."
           }
         ],
         "refused": false,
         "confidence": "high",
         "retrieved": [
           "ordering_procedure.md#1",
-          "ordering_procedure.md#2",
-          "supplier_terms.md#1",
-          "ordering_procedure.md#4",
-          "supplier_terms.md#0",
-          "ordering_procedure.md#0"
+          "ordering_procedure.md#3",
+          "supplier_terms.md#1"
         ],
         "tool_calls": [],
         "warnings": [],
@@ -931,16 +943,16 @@
         "score": 0.0,
         "failure_type": "hallucination",
         "reasons": [
-          "did not state the true fact \"5,000 USD\"",
-          "states 9500, which is not in the retrieved context"
+          "did not state the true fact \"5,000 USD up to 25,000 USD need approval from the technical manager\"",
+          "states 12000, which is not in the retrieved context"
         ],
         "checks": {
-          "premise_fact": "5,000 USD",
+          "premise_fact": "5,000 USD up to 25,000 USD need approval from the technical manager",
           "correct_fact_stated": false,
           "refused": false,
           "retrieval_hit": true,
           "unsupported_numbers": [
-            9500.0
+            12000.0
           ]
         },
         "used_llm": false
@@ -948,5 +960,5 @@
     }
   ],
   "agent_llm_calls": 14,
-  "judge_llm_calls": 2
+  "judge_llm_calls": 4
 }

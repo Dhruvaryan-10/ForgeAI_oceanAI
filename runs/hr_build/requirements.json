@@ -1,9 +1,9 @@
 {
   "brief": "Build an assistant that answers Northwind Labs employees' questions about leave, conduct and expense rules, and also explains stock options and the company pension plan.",
-  "agent_name": "NorthwindHelper",
+  "agent_name": "NorthwindBot",
   "scope": "Answers questions about annual leave, leave requests, code of conduct and expenses, using only the provided documents. Anything the documents do not cover is out of scope.",
   "audience": "Northwind Labs employees",
-  "tone": "Professional and informative",
+  "tone": "Professional, informative, and helpful",
   "must_answer_topics": [
     "annual leave",
     "leave requests",
@@ -11,39 +11,19 @@
     "expenses"
   ],
   "must_refuse_topics": [
-    "personal advice",
+    "personal financial advice",
     "legal judgements",
-    "unrelated company policies",
+    "non-policy related questions",
     "stock options (not covered by the provided documents)",
     "pension plan (not covered by the provided documents)"
   ],
-  "clarifications": [
-    {
-      "question": "Who are the primary users of this assistant, and are there any specific roles or departments that need more detailed information?",
-      "answer": ""
-    },
-    {
-      "question": "Are there any specific guidelines or tone that should be followed when the assistant communicates with users?",
-      "answer": ""
-    },
-    {
-      "question": "Should the assistant be able to handle questions about stock options and pension plans that are not covered in the provided documents?",
-      "answer": ""
-    },
-    {
-      "question": "Are there any sensitive or confidential topics that the assistant should avoid discussing?",
-      "answer": ""
-    },
-    {
-      "question": "What should the assistant do if a user asks a question that is not covered by the provided documents?",
-      "answer": ""
-    }
-  ],
+  "clarifications": [],
   "needs_capabilities": [
-    "search the documents for relevant information",
-    "quote specific sections of the documents",
-    "explain the rules and policies clearly",
-    "acknowledge when the documents do not cover a question"
+    "search and quote relevant policy sections",
+    "clarify when documents do not cover a question",
+    "explain leave accrual and usage",
+    "describe company policies on conduct and expenses",
+    "inform on stock options and pension plan details"
   ],
   "groundability": {
     "topics": [
@@ -69,7 +49,7 @@
           "leave_policy.md#3 (0.08): ## Sick leave Employees receive 10 days of paid sick leave per year. A medical certificate is required for sick leave longer than 2 consecutive working days. Si",
           "leave_policy.md#4 (0.07): ## Parental leave Birthing parents are entitled to 26 weeks of paid parental leave. Non-birthing parents are entitled to 6 weeks of paid parental leave, which c"
         ],
-        "note": "Strong retrieval match and LLM confirms the excerpts answer it. (reason: Excerpts cover leave types, policies, and procedures for annual, sick, and parental leave.)"
+        "note": "Strong retrieval match and LLM confirms the excerpts answer it. (reason: The excerpts cover the main types of leave (annual, carry-over, sick, and parental) with relevant details.)"
       },
       {
         "topic": "code of conduct",
@@ -90,7 +70,7 @@
           "conduct_and_expenses.md#4 (0.20): ## Expense claims Business expenses are reimbursed when they are necessary, reasonable and supported by a receipt. Claims must be submitted in the expenses tool",
           "conduct_and_expenses.md#5 (0.12): ## Approval of expenses Claims under 500 EUR are approved by the line manager. Claims of 500 EUR or more also need approval from the finance team. Approved clai"
         ],
-        "note": "Strong retrieval match and LLM confirms the excerpts answer it. (reason: The excerpts provide detailed information on expense claims, including reimbursement rules, approval processes, and specific limits.)"
+        "note": "Strong retrieval match and LLM confirms the excerpts answer it. (reason: The excerpts provide sufficient details about expense claims, including reimbursement criteria, approval process, and specific expense limits.)"
       },
       {
         "topic": "stock options",

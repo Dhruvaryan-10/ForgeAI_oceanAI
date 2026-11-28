@@ -1,5 +1,5 @@
 # ForgeAI: one container, one URL. Stage 1 builds the React UI; stage 2 runs FastAPI, which serves
-# both the API (/api) and the built UI. Port 7860 is what Hugging Face Spaces expects.
+# both the API (/api) and the built UI. It listens on $PORT (7860 by default; hosts like Render set it).
 
 # ---- 1. build the frontend ------------------------------------------------------------
 FROM node:22-alpine AS frontend
@@ -16,7 +16,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     PORT=7860
 
-# Spaces run the container as uid 1000; own the app dir so runs/ is writable.
+# Run as an unprivileged user (uid 1000) that owns the app dir, so runs/ is writable.
 RUN useradd --create-home --uid 1000 forge
 WORKDIR /home/forge/app
 

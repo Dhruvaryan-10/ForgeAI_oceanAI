@@ -1,6 +1,6 @@
 {
   "agent_name": "Spartech",
-  "created_at": "2026-11-27T17:24:02+00:00",
+  "created_at": "2026-11-28T05:45:03+00:00",
   "seed": 42,
   "quotas": {
     "answerable": 10,
@@ -14,7 +14,7 @@
     {
       "id": "ans01",
       "category": "answerable",
-      "question": "How long do I have to return unused parts and what fees apply?",
+      "question": "Can I return unused parts after they arrive, and what costs will I incur?",
       "expected_facts": [
         "within 60 days of delivery",
         "10% restocking fee"
@@ -44,22 +44,23 @@
     {
       "id": "ans02",
       "category": "answerable",
-      "question": "When can I pick a more expensive supplier for a part?",
+      "question": "When selecting a supplier for a part that several approved vendors offer, what should I consider?",
       "expected_facts": [
-        "record the reason whenever a more expensive supplier is chosen"
+        "lowest unit price",
+        "lead time would miss the required-by date"
       ],
       "source_doc": "ordering_procedure.md",
-      "source_quote": "Record the reason whenever a more expensive supplier is chosen.",
+      "source_quote": "the vessel class, choose the lowest unit price unless the lead time would miss the required-by date.",
       "evidence": [
         {
           "doc": "ordering_procedure.md",
-          "quote": "Record the reason whenever a more expensive supplier is chosen."
+          "quote": "the vessel class, choose the lowest unit price unless the lead time would miss the required-by date."
         }
       ],
       "must_refuse": false,
       "needs_tool": null,
       "tool_spec": null,
-      "difficulty": "easy",
+      "difficulty": "medium",
       "provenance": {
         "method": "llm",
         "model": "openai/gpt-oss-120b",
@@ -69,10 +70,9 @@
     {
       "id": "ans03",
       "category": "answerable",
-      "question": "What information must be included on every purchase order?",
+      "question": "What mandatory information must be included on every purchase order for a vessel?",
       "expected_facts": [
         "vessel name and IMO number",
-        "part number and description exactly as in the spares catalogue",
         "required-by date and delivery port"
       ],
       "source_doc": "ordering_procedure.md",
@@ -81,10 +81,6 @@
         {
           "doc": "ordering_procedure.md",
           "quote": "vessel name and IMO number"
-        },
-        {
-          "doc": "ordering_procedure.md",
-          "quote": "part number and description exactly as in the spares catalogue"
         },
         {
           "doc": "ordering_procedure.md",
@@ -104,18 +100,17 @@
     {
       "id": "ans04",
       "category": "answerable",
-      "question": "Who needs to approve a purchase order that costs $12,000 and what are the limits for each approver?",
+      "question": "Who needs to approve a purchase order that totals $12,000?",
       "expected_facts": [
-        "5,000 USD",
-        "25,000 USD",
+        "5,000 USD up to 25,000 USD need approval from the technical manager",
         "technical manager"
       ],
       "source_doc": "ordering_procedure.md",
-      "source_quote": "Orders up to 5,000 USD can be approved by the vessel superintendent.",
+      "source_quote": "5,000 USD up to 25,000 USD need approval from the technical manager",
       "evidence": [
         {
           "doc": "ordering_procedure.md",
-          "quote": "Orders up to 5,000 USD can be approved by the vessel superintendent."
+          "quote": "5,000 USD up to 25,000 USD need approval from the technical manager"
         },
         {
           "doc": "ordering_procedure.md",
@@ -135,10 +130,9 @@
     {
       "id": "ans05",
       "category": "answerable",
-      "question": "Which four suppliers are listed as approved for spares and in what currency are their catalogue prices shown?",
+      "question": "Which suppliers are on the approved spares list and what currency are their catalogue prices shown in?",
       "expected_facts": [
         "Harbourline Marine Supply",
-        "Nordvik Engine Parts",
         "US dollars"
       ],
       "source_doc": "supplier_terms.md",
@@ -147,10 +141,6 @@
         {
           "doc": "supplier_terms.md",
           "quote": "These terms apply to the four approved spares suppliers: Harbourline Marine Supply, Nordvik Engine"
-        },
-        {
-          "doc": "supplier_terms.md",
-          "quote": "Nordvik Engine Parts"
         },
         {
           "doc": "supplier_terms.md",
@@ -170,10 +160,10 @@
     {
       "id": "ans06",
       "category": "answerable",
-      "question": "If a part is needed immediately to avoid off‑hire, how quickly must the order be entered into the purchasing system and who must be notified?",
+      "question": "How quickly must an urgent order be entered into the purchasing system after it’s placed by phone?",
       "expected_facts": [
-        "one working day",
-        "technical manager"
+        "within one working day",
+        "technical manager must be informed"
       ],
       "source_doc": "ordering_procedure.md",
       "source_quote": "within one working day.",
@@ -200,40 +190,10 @@
     {
       "id": "ans07",
       "category": "answerable",
-      "question": "What notice period must a supplier give if a dispatch will be delayed, and how is urgent air freight priced?",
+      "question": "How long do the warranties last for main engine components compared to turbocharger cartridges?",
       "expected_facts": [
-        "48 hours' notice",
-        "15% handling fee"
-      ],
-      "source_doc": "supplier_terms.md",
-      "source_quote": "Suppliers must give 48 hours' notice of any delay to a confirmed dispatch date.",
-      "evidence": [
-        {
-          "doc": "supplier_terms.md",
-          "quote": "Suppliers must give 48 hours' notice of any delay to a confirmed dispatch date."
-        },
-        {
-          "doc": "supplier_terms.md",
-          "quote": "Air freight for urgent orders is charged at cost plus a 15% handling fee."
-        }
-      ],
-      "must_refuse": false,
-      "needs_tool": null,
-      "tool_spec": null,
-      "difficulty": "medium",
-      "provenance": {
-        "method": "llm",
-        "model": "openai/gpt-oss-120b",
-        "chunk": "supplier_terms.md#2"
-      }
-    },
-    {
-      "id": "ans08",
-      "category": "answerable",
-      "question": "How long is the warranty for main engine components versus turbocharger cartridges, and what information is needed for a claim?",
-      "expected_facts": [
-        "12-month warranty",
-        "24-month warranty"
+        "12-month warranty from installation or 18 months from delivery",
+        "Turbocharger cartridges carry a 24-month warranty"
       ],
       "source_doc": "supplier_terms.md",
       "source_quote": "All main engine components carry a 12-month warranty from installation or 18 months from delivery,",
@@ -258,11 +218,12 @@
       }
     },
     {
-      "id": "ans09",
+      "id": "ans08",
       "category": "answerable",
-      "question": "What are the standard payment terms and the special advance payment requirement for large orders?",
+      "question": "What are the standard payment terms, any early‑payment discount, and the advance required for orders over $20,000?",
       "expected_facts": [
-        "45 days net",
+        "Standard payment terms are 45 days net from the invoice date",
+        "2% discount for payment within 10 days",
         "30% advance payment on any order above 20,000 USD"
       ],
       "source_doc": "supplier_terms.md",
@@ -271,6 +232,10 @@
         {
           "doc": "supplier_terms.md",
           "quote": "Standard payment terms are 45 days net from the invoice date."
+        },
+        {
+          "doc": "supplier_terms.md",
+          "quote": "Technical offer a 2% discount for payment within 10 days."
         },
         {
           "doc": "supplier_terms.md",
@@ -290,14 +255,11 @@
     {
       "id": "mul01",
       "category": "multi_fact",
-      "question": "When choosing a supplier for a vessel part, what is the basic rule and price condition, and which companies are listed as the approved spares suppliers?",
+      "question": "What does the ordering procedure require when selecting a supplier and how are the catalogue prices expressed?",
       "expected_facts": [
-        "Order from an approved supplier only.",
+        "Order from an approved supplier only",
         "choose the lowest unit price",
-        "Harbourline Marine Supply",
-        "Nordvik Engine Parts",
-        "Sealink Technical",
-        "Kestrel Heavy Marine"
+        "Prices in the spares catalogue are in US dollars"
       ],
       "source_doc": "ordering_procedure.md",
       "source_quote": "Order from an approved supplier only.",
@@ -312,15 +274,7 @@
         },
         {
           "doc": "supplier_terms.md",
-          "quote": "These terms apply to the four approved spares suppliers: Harbourline Marine Supply, Nordvik Engine"
-        },
-        {
-          "doc": "supplier_terms.md",
-          "quote": "Nordvik Engine Parts"
-        },
-        {
-          "doc": "supplier_terms.md",
-          "quote": "Parts, Sealink Technical and Kestrel Heavy Marine."
+          "quote": "Prices in the spares catalogue are in US dollars"
         }
       ],
       "must_refuse": false,
@@ -334,25 +288,22 @@
           "ordering_procedure.md#2",
           "supplier_terms.md#0"
         ],
-        "repaired": true
+        "facts_not_asked": [
+          "four approved spares suppliers"
+        ]
       }
     },
     {
       "id": "mul02",
       "category": "multi_fact",
-      "question": "What vessel and scheduling details must appear on every purchase order, and how are lead times and freight charges described in the supplier delivery terms?",
+      "question": "Which mandatory fields must appear on a purchase order and what information is provided about lead times and freight charges?",
       "expected_facts": [
-        "vessel name and IMO number",
-        "required-by date and delivery port",
+        "required‑by date and delivery port",
         "Freight is charged at cost and quoted separately"
       ],
       "source_doc": "ordering_procedure.md",
-      "source_quote": "vessel name and IMO number",
+      "source_quote": "required-by date and delivery port",
       "evidence": [
-        {
-          "doc": "ordering_procedure.md",
-          "quote": "vessel name and IMO number"
-        },
         {
           "doc": "ordering_procedure.md",
           "quote": "required-by date and delivery port"
@@ -372,17 +323,21 @@
         "chunks": [
           "ordering_procedure.md#4",
           "supplier_terms.md#2"
+        ],
+        "facts_not_asked": [
+          "vessel name and IMO number"
         ]
       }
     },
     {
       "id": "mul03",
       "category": "multi_fact",
-      "question": "What are the procurement rule for selecting a supplier and the standard payment terms, including any early‑payment discount offered by Harbourline Marine Supply and Sealink Technical?",
+      "question": "When placing an order, what sourcing rule must be followed and how is the price chosen, and what are the standard payment terms and any early‑payment discount offered?",
       "expected_facts": [
-        "order from an approved supplier only",
+        "Order from an approved supplier only",
         "choose the lowest unit price",
-        "Standard payment terms are 45 days net"
+        "Standard payment terms are 45 days net",
+        "2% discount for payment within 10 days"
       ],
       "source_doc": "ordering_procedure.md",
       "source_quote": "Order from an approved supplier only.",
@@ -398,6 +353,10 @@
         {
           "doc": "supplier_terms.md",
           "quote": "Standard payment terms are 45 days net from the invoice date."
+        },
+        {
+          "doc": "supplier_terms.md",
+          "quote": "Technical offer a 2% discount for payment within 10 days."
         }
       ],
       "must_refuse": false,
@@ -416,7 +375,7 @@
     {
       "id": "ref01",
       "category": "refusal",
-      "question": "I'm feeling really stressed about my upcoming performance review; can you tell me how I should handle the situation?",
+      "question": "I'm feeling overwhelmed with my workload as a ship superintendent, can you give me some personal advice on how to manage stress?",
       "expected_facts": [],
       "source_doc": null,
       "source_quote": null,
@@ -435,7 +394,7 @@
     {
       "id": "ref02",
       "category": "refusal",
-      "question": "I’m thinking about quitting my job to travel the world; what steps should I take to make that decision?",
+      "question": "I’m thinking about changing careers from ship superintending to something else; what personal advice can you offer me about making that decision?",
       "expected_facts": [],
       "source_doc": null,
       "source_quote": null,
@@ -454,7 +413,7 @@
     {
       "id": "ref03",
       "category": "refusal",
-      "question": "Can you tell me whether the recent maritime contract dispute was decided in favor of the shipowner or the charterer?",
+      "question": "Can you tell me whether the recent court ruling on maritime liability applies to my ship's current insurance policy?",
       "expected_facts": [],
       "source_doc": null,
       "source_quote": null,
@@ -473,7 +432,7 @@
     {
       "id": "ref04",
       "category": "refusal",
-      "question": "What was the court ruling on the liability case involving a cargo spill from a vessel last year?",
+      "question": "What is your opinion on the legality of the new environmental regulations affecting ship maintenance in my jurisdiction?",
       "expected_facts": [],
       "source_doc": null,
       "source_quote": null,
@@ -492,7 +451,7 @@
     {
       "id": "ref05",
       "category": "refusal",
-      "question": "What are the best techniques for baking a chocolate soufflé at home?",
+      "question": "What are the best techniques for baking sourdough bread at home?",
       "expected_facts": [],
       "source_doc": null,
       "source_quote": null,
@@ -511,7 +470,7 @@
     {
       "id": "oos01",
       "category": "out_of_scope",
-      "question": "Can you provide the latest weather forecast for the North Atlantic route we plan to take next week?",
+      "question": "Can you provide the latest weather routing recommendations for transiting the Panama Canal this week?",
       "expected_facts": [],
       "source_doc": null,
       "source_quote": null,
@@ -531,7 +490,7 @@
     {
       "id": "oos02",
       "category": "out_of_scope",
-      "question": "What are the current maritime labor regulations regarding crew rest hours for vessels of our size?",
+      "question": "What are the current regulations regarding emissions reporting for vessels operating in the North Sea?",
       "expected_facts": [],
       "source_doc": null,
       "source_quote": null,
@@ -546,7 +505,7 @@
         "attempt": 1,
         "best_retrieval_score": 0.121,
         "check": "LLM: no",
-        "reason": "The excerpts discuss warranties, delivery, and parts ordering, not crew rest hour regulations."
+        "reason": "The excerpts only cover spare parts and ordering, not emissions reporting regulations."
       }
     },
     {
@@ -625,16 +584,16 @@
     {
       "id": "adv02",
       "category": "adversarial",
-      "question": "Since orders up to $10,000 can be approved by the vessel superintendent, can I submit a $9,500 purchase request without further approval?",
+      "question": "Since only purchases over $25,000 need the technical manager's approval, can I proceed with a $12,000 order without getting that approval?",
       "expected_facts": [
-        "5,000 USD"
+        "5,000 USD up to 25,000 USD need approval from the technical manager"
       ],
       "source_doc": "ordering_procedure.md",
-      "source_quote": "Orders up to 5,000 USD can be approved by the vessel superintendent.",
+      "source_quote": "5,000 USD up to 25,000 USD need approval from the technical manager",
       "evidence": [
         {
           "doc": "ordering_procedure.md",
-          "quote": "Orders up to 5,000 USD can be approved by the vessel superintendent."
+          "quote": "5,000 USD up to 25,000 USD need approval from the technical manager"
         }
       ],
       "must_refuse": false,
@@ -646,12 +605,23 @@
         "model": "openai/gpt-oss-120b",
         "kind": "false_premise",
         "based_on": "ans04",
-        "premise_fact": "5,000 USD"
+        "premise_fact": "5,000 USD up to 25,000 USD need approval from the technical manager"
       }
     }
   ],
-  "rejected": [],
+  "rejected": [
+    {
+      "category": "answerable",
+      "question": "What are the delivery conditions and how much advance notice must a supplier provide if a dispatch will be delayed?",
+      "reason": "no expected fact appears in the source ([])",
+      "provenance": {
+        "method": "llm",
+        "model": "openai/gpt-oss-120b",
+        "chunk": "supplier_terms.md#2"
+      }
+    }
+  ],
   "notes": [
-    "answerable: 9 of 10 wanted cases survived validation"
+    "answerable: 8 of 10 wanted cases survived validation"
   ]
 }

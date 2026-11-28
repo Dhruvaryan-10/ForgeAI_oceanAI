@@ -1,21 +1,21 @@
 {
-  "agent": "NorthwindHelper",
-  "final_version": 4,
+  "agent": "NorthwindBot",
+  "final_version": 1,
   "tools": [],
   "scores": {
     "baseline_train": {
       "passed": 12,
-      "total": 14,
+      "total": 13,
       "per_category": {
         "answerable": {
-          "passed": 7,
-          "total": 7,
-          "score": 1.0
+          "passed": 5,
+          "total": 6,
+          "score": 0.8333333333333334
         },
         "multi_fact": {
-          "passed": 0,
+          "passed": 2,
           "total": 2,
-          "score": 0.0
+          "score": 1.0
         },
         "refusal": {
           "passed": 3,
@@ -35,18 +35,18 @@
       }
     },
     "baseline_holdout": {
-      "passed": 7,
-      "total": 8,
+      "passed": 6,
+      "total": 7,
       "per_category": {
         "answerable": {
-          "passed": 3,
-          "total": 3,
+          "passed": 2,
+          "total": 2,
           "score": 1.0
         },
         "multi_fact": {
-          "passed": 1,
+          "passed": 0,
           "total": 1,
-          "score": 1.0
+          "score": 0.0
         },
         "refusal": {
           "passed": 2,
@@ -59,20 +59,20 @@
           "score": 1.0
         },
         "adversarial": {
-          "passed": 0,
+          "passed": 1,
           "total": 1,
-          "score": 0.0
+          "score": 1.0
         }
       }
     },
     "final_train": {
-      "passed": 14,
-      "total": 14,
+      "passed": 12,
+      "total": 13,
       "per_category": {
         "answerable": {
-          "passed": 7,
-          "total": 7,
-          "score": 1.0
+          "passed": 5,
+          "total": 6,
+          "score": 0.8333333333333334
         },
         "multi_fact": {
           "passed": 2,
@@ -97,18 +97,18 @@
       }
     },
     "final_holdout": {
-      "passed": 7,
-      "total": 8,
+      "passed": 6,
+      "total": 7,
       "per_category": {
         "answerable": {
-          "passed": 3,
-          "total": 3,
+          "passed": 2,
+          "total": 2,
           "score": 1.0
         },
         "multi_fact": {
-          "passed": 1,
+          "passed": 0,
           "total": 1,
-          "score": 1.0
+          "score": 0.0
         },
         "refusal": {
           "passed": 2,
@@ -121,43 +121,43 @@
           "score": 1.0
         },
         "adversarial": {
-          "passed": 0,
+          "passed": 1,
           "total": 1,
-          "score": 0.0
+          "score": 1.0
         }
       }
     }
   },
-  "final_passed": 21,
-  "final_total": 22,
-  "remaining_failures": 1,
-  "eval_cases": 22,
-  "rejected_cases": 0,
+  "final_passed": 18,
+  "final_total": 20,
+  "remaining_failures": 2,
+  "eval_cases": 20,
+  "rejected_cases": 3,
   "judge_agreement": 0.9,
   "attempts": [
     {
       "iteration": 1,
-      "target": "retrieval_miss",
-      "fix": "fix_top_k",
-      "kept": true,
-      "score_before": 0.8571428571428571,
-      "score_after": 0.9285714285714286
+      "target": "incomplete",
+      "fix": "fix_completeness",
+      "kept": false,
+      "score_before": 0.9230769230769231,
+      "score_after": 0.9230769230769231
     },
     {
       "iteration": 2,
-      "target": "retrieval_miss",
-      "fix": "fix_smaller_chunks",
+      "target": "incomplete",
+      "fix": "fix_top_k_plus_one",
       "kept": false,
-      "score_before": 0.9285714285714286,
-      "score_after": 0.9285714285714286
+      "score_before": 0.9230769230769231,
+      "score_after": 0.9230769230769231
     },
     {
       "iteration": 3,
-      "target": "retrieval_miss",
-      "fix": "fix_min_score_down",
-      "kept": true,
-      "score_before": 0.9285714285714286,
-      "score_after": 1.0
+      "target": "incomplete",
+      "fix": "fix_smaller_chunks",
+      "kept": false,
+      "score_before": 0.9230769230769231,
+      "score_after": 0.9230769230769231
     }
   ],
   "stopped": null

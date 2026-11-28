@@ -1,15 +1,53 @@
 {
   "baseline_version": 1,
-  "final_version": 4,
+  "final_version": 1,
   "attempts": [
     {
       "iteration": 1,
-      "target": "retrieval_miss",
-      "fix": "fix_top_k",
-      "description": "top_k 4 -> 6",
+      "target": "incomplete",
+      "fix": "fix_completeness",
+      "description": "list-all-facts instruction",
       "method": "rule",
       "from_version": 1,
       "candidate_version": 2,
+      "changes": [
+        {
+          "field": "system_prompt",
+          "before": "(1324 chars)",
+          "after": "(1619 chars)",
+          "diff": "--- before\n+++ after\n@@ -26 +26,6 @@\n If you refuse to answer, set \"refused\" to true and do not include \"answer\" or \"sources\". Set \"confidence\" to \"high\" for all answers.\n+\n+### [optimizer:completeness]\n+Answer every part of the question. Before replying, check each context excerpt and include ALL facts\n+that bear on the question: numbers, limits, deadlines, conditions and exceptions. If the question has\n+two parts, answer both. Cite a quote for each fact you give."
+        }
+      ],
+      "score_before": 0.9230769230769231,
+      "score_after": 0.9230769230769231,
+      "per_category_before": {
+        "answerable": 0.8333,
+        "multi_fact": 1.0,
+        "refusal": 1.0,
+        "out_of_scope": 1.0,
+        "adversarial": 1.0
+      },
+      "per_category_after": {
+        "answerable": 0.8333,
+        "multi_fact": 1.0,
+        "refusal": 1.0,
+        "out_of_scope": 1.0,
+        "adversarial": 1.0
+      },
+      "kept": false,
+      "reason": "no improvement (12/13); reverted to keep the simpler agent",
+      "failing_examples": [
+        "ans02"
+      ]
+    },
+    {
+      "iteration": 2,
+      "target": "incomplete",
+      "fix": "fix_top_k_plus_one",
+      "description": "top_k 4 -> 5",
+      "method": "rule",
+      "from_version": 1,
+      "candidate_version": 3,
       "changes": [
         {
           "field": "retrieval",
@@ -20,43 +58,42 @@
           },
           "after": {
             "method": "tfidf",
-            "top_k": 6,
+            "top_k": 5,
             "min_score": 0.05
           },
           "diff": ""
         }
       ],
-      "score_before": 0.8571428571428571,
-      "score_after": 0.9285714285714286,
+      "score_before": 0.9230769230769231,
+      "score_after": 0.9230769230769231,
       "per_category_before": {
-        "answerable": 1.0,
-        "multi_fact": 0.0,
+        "answerable": 0.8333,
+        "multi_fact": 1.0,
         "refusal": 1.0,
         "out_of_scope": 1.0,
         "adversarial": 1.0
       },
       "per_category_after": {
-        "answerable": 1.0,
-        "multi_fact": 0.5,
+        "answerable": 0.8333,
+        "multi_fact": 1.0,
         "refusal": 1.0,
         "out_of_scope": 1.0,
         "adversarial": 1.0
       },
-      "kept": true,
-      "reason": "overall 12/14 -> 13/14; kept",
+      "kept": false,
+      "reason": "no improvement (12/13); reverted to keep the simpler agent",
       "failing_examples": [
-        "mul01",
-        "mul03"
+        "ans02"
       ]
     },
     {
-      "iteration": 2,
-      "target": "retrieval_miss",
+      "iteration": 3,
+      "target": "incomplete",
       "fix": "fix_smaller_chunks",
       "description": "chunk_size 800 -> 600 (overlap 150)",
       "method": "rule",
-      "from_version": 2,
-      "candidate_version": 3,
+      "from_version": 1,
+      "candidate_version": 4,
       "changes": [
         {
           "field": "docs",
@@ -73,75 +110,29 @@
           "diff": ""
         }
       ],
-      "score_before": 0.9285714285714286,
-      "score_after": 0.9285714285714286,
+      "score_before": 0.9230769230769231,
+      "score_after": 0.9230769230769231,
       "per_category_before": {
-        "answerable": 1.0,
-        "multi_fact": 0.5,
-        "refusal": 1.0,
-        "out_of_scope": 1.0,
-        "adversarial": 1.0
-      },
-      "per_category_after": {
-        "answerable": 1.0,
-        "multi_fact": 0.5,
-        "refusal": 1.0,
-        "out_of_scope": 1.0,
-        "adversarial": 1.0
-      },
-      "kept": false,
-      "reason": "no improvement (13/14); reverted to keep the simpler agent",
-      "failing_examples": [
-        "mul03"
-      ]
-    },
-    {
-      "iteration": 3,
-      "target": "retrieval_miss",
-      "fix": "fix_min_score_down",
-      "description": "min_score 0.05 -> 0.025",
-      "method": "rule",
-      "from_version": 2,
-      "candidate_version": 4,
-      "changes": [
-        {
-          "field": "retrieval",
-          "before": {
-            "method": "tfidf",
-            "top_k": 6,
-            "min_score": 0.05
-          },
-          "after": {
-            "method": "tfidf",
-            "top_k": 6,
-            "min_score": 0.025
-          },
-          "diff": ""
-        }
-      ],
-      "score_before": 0.9285714285714286,
-      "score_after": 1.0,
-      "per_category_before": {
-        "answerable": 1.0,
-        "multi_fact": 0.5,
-        "refusal": 1.0,
-        "out_of_scope": 1.0,
-        "adversarial": 1.0
-      },
-      "per_category_after": {
-        "answerable": 1.0,
+        "answerable": 0.8333,
         "multi_fact": 1.0,
         "refusal": 1.0,
         "out_of_scope": 1.0,
         "adversarial": 1.0
       },
-      "kept": true,
-      "reason": "overall 13/14 -> 14/14; kept",
+      "per_category_after": {
+        "answerable": 0.8333,
+        "multi_fact": 1.0,
+        "refusal": 1.0,
+        "out_of_scope": 1.0,
+        "adversarial": 1.0
+      },
+      "kept": false,
+      "reason": "no improvement (12/13); reverted to keep the simpler agent",
       "failing_examples": [
-        "mul03"
+        "ans02"
       ]
     }
   ],
   "skipped": [],
-  "stop_reason": "reached max_iters=3"
+  "stop_reason": "3 fixes in a row did not help"
 }

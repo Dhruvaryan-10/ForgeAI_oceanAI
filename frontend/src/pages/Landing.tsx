@@ -134,7 +134,7 @@ function Hero({ run }: { run: RunSummary | undefined }) {
   )
 }
 
-/** A real exchange from the NorthwindHelper showcase run: one cited answer, one refusal. */
+/** A real exchange from the HR showcase run (NorthwindBot): one cited answer, one refusal. Copied verbatim. */
 function Refusals() {
   return (
     <section aria-labelledby="refuse-title" className="scroll-open bg-char text-ash dark:bg-[#0f0703]">
@@ -147,37 +147,37 @@ function Refusals() {
             Every answer carries the quote it came from. A question the documents don't cover gets a plain refusal, not a
             confident guess.
           </p>
-          <p className="mt-8 text-sm text-ash/60">From the NorthwindHelper showcase run, unedited.</p>
+          <p className="mt-8 text-sm text-ash/60">From the NorthwindBot showcase run, unedited. The brief asked for pension help; the documents don't cover it, so the agent refuses.</p>
         </div>
 
         <div className="space-y-4 text-[15px]">
           <p className="scroll-rise ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-ember px-4 py-3 font-medium text-char">
-            How many sick days do I get each year and what do I need to do if I'm off for more than two days?
+            How many unused annual leave days can I carry over and when do they have to be used?
           </p>
           <div className="scroll-rise max-w-[92%] rounded-2xl rounded-bl-md bg-white/[0.06] px-4 py-3 ring-1 ring-white/10">
             <p className="leading-relaxed">
-              Employees receive 10 days of paid sick leave per year. A medical certificate is required for sick leave longer
-              than 2 consecutive working days.
+              Up to 5 unused annual leave days may be carried over into the next calendar year. Carried-over days must be used
+              by 31 March, after which they expire.
             </p>
             <figure className="mt-3 border-l-2 border-glow/70 pl-3 text-sm text-ash/75">
               <figcaption className="flex items-center gap-1.5 font-medium text-glow">
                 <FileText className="size-4" aria-hidden /> leave_policy.md
               </figcaption>
               <blockquote className="mt-1">
-                “Employees receive 10 days of paid sick leave per year. A medical certificate is required for sick leave longer
-                than 2 consecutive working days.”
+                “Up to 5 unused annual leave days may be carried over into the next calendar year. Carried-over days must be used
+                by 31 March, after which they expire.”
               </blockquote>
             </figure>
           </div>
           <p className="scroll-rise ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-ember px-4 py-3 font-medium text-char">
-            Can you explain the company's 401(k) matching policy and how to enroll?
+            What are the current contribution rates and investment choices for the company's pension plan?
           </p>
           <div className="scroll-rise max-w-[92%] rounded-2xl rounded-bl-md border border-dashed border-ash/30 px-4 py-3">
             <p className="mb-1 flex items-center gap-1.5 text-sm font-medium text-glow">
               <Ban className="size-4" aria-hidden /> Refused
             </p>
             <p className="leading-relaxed text-ash/85">
-              Sorry, I can't help with that. I can only answer questions that NorthwindHelper's documents cover, and they don't
+              Sorry, I can't help with that. I can only answer questions that NorthwindBot's documents cover, and they don't
               cover this.
             </p>
           </div>

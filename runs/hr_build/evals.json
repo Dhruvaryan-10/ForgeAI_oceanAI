@@ -1,6 +1,6 @@
 {
-  "agent_name": "NorthwindHelper",
-  "created_at": "2026-11-27T16:49:13+00:00",
+  "agent_name": "NorthwindBot",
+  "created_at": "2026-11-28T05:37:51+00:00",
   "seed": 42,
   "quotas": {
     "answerable": 12,
@@ -14,18 +14,13 @@
     {
       "id": "ans01",
       "category": "answerable",
-      "question": "What do I need to do if I have a side job that might affect my work, and how long does HR take to review it?",
+      "question": "How long does HR have to review my conflict of interest declaration?",
       "expected_facts": [
-        "declare any outside business interest",
-        "15 working days"
+        "reviewed within 15 working days"
       ],
       "source_doc": "conduct_and_expenses.md",
-      "source_quote": "Employees must declare any outside business interest, second job or family relationship that could",
+      "source_quote": "are reviewed within 15 working days.",
       "evidence": [
-        {
-          "doc": "conduct_and_expenses.md",
-          "quote": "Employees must declare any outside business interest, second job or family relationship that could"
-        },
         {
           "doc": "conduct_and_expenses.md",
           "quote": "are reviewed within 15 working days."
@@ -34,7 +29,7 @@
       "must_refuse": false,
       "needs_tool": null,
       "tool_spec": null,
-      "difficulty": "medium",
+      "difficulty": "easy",
       "provenance": {
         "method": "llm",
         "model": "openai/gpt-oss-120b",
@@ -44,75 +39,22 @@
     {
       "id": "ans02",
       "category": "answerable",
-      "question": "What behaviours are prohibited at work and what happens if someone retaliates against a person who reports a concern?",
+      "question": "What happens if I have to work on a public holiday?",
       "expected_facts": [
-        "Harassment, discrimination and bullying are not tolerated"
-      ],
-      "source_doc": "conduct_and_expenses.md",
-      "source_quote": "Harassment, discrimination and bullying are not tolerated and can lead to dismissal.",
-      "evidence": [
-        {
-          "doc": "conduct_and_expenses.md",
-          "quote": "Harassment, discrimination and bullying are not tolerated and can lead to dismissal."
-        }
-      ],
-      "must_refuse": false,
-      "needs_tool": null,
-      "tool_spec": null,
-      "difficulty": "easy",
-      "provenance": {
-        "method": "llm",
-        "model": "openai/gpt-oss-120b",
-        "chunk": "conduct_and_expenses.md#1",
-        "dropped_facts": [
-          "retaliation ... is itself a disciplinary offence"
-        ]
-      }
-    },
-    {
-      "id": "ans03",
-      "category": "answerable",
-      "question": "Who must approve expense claims that are under 500 EUR and what additional approval is required for claims of 500 EUR or more?",
-      "expected_facts": [
-        "Claims under 500 EUR are approved by the line manager"
-      ],
-      "source_doc": "conduct_and_expenses.md",
-      "source_quote": "Claims under 500 EUR are approved by the line manager.",
-      "evidence": [
-        {
-          "doc": "conduct_and_expenses.md",
-          "quote": "Claims under 500 EUR are approved by the line manager."
-        }
-      ],
-      "must_refuse": false,
-      "needs_tool": null,
-      "tool_spec": null,
-      "difficulty": "easy",
-      "provenance": {
-        "method": "llm",
-        "model": "openai/gpt-oss-120b",
-        "chunk": "conduct_and_expenses.md#5"
-      }
-    },
-    {
-      "id": "ans04",
-      "category": "answerable",
-      "question": "What do I get if I have to work on a public holiday?",
-      "expected_facts": [
+        "11 public holidays per year",
         "replacement day off",
-        "within 60 days",
-        "11 public holidays per year"
+        "within 60 days"
       ],
       "source_doc": "leave_policy.md",
-      "source_quote": "holiday, they receive a replacement day off to be used within 60 days.",
+      "source_quote": "The company observes 11 public holidays per year.",
       "evidence": [
-        {
-          "doc": "leave_policy.md",
-          "quote": "holiday, they receive a replacement day off to be used within 60 days."
-        },
         {
           "doc": "leave_policy.md",
           "quote": "The company observes 11 public holidays per year."
+        },
+        {
+          "doc": "leave_policy.md",
+          "quote": "holiday, they receive a replacement day off to be used within 60 days."
         }
       ],
       "must_refuse": false,
@@ -126,12 +68,12 @@
       }
     },
     {
-      "id": "ans05",
+      "id": "ans03",
       "category": "answerable",
-      "question": "How many unused vacation days can I carry over and when must I use them?",
+      "question": "How many unused annual leave days can I carry over and when do they have to be used?",
       "expected_facts": [
         "Up to 5 unused annual leave days",
-        "31 March"
+        "must be used by 31 March"
       ],
       "source_doc": "leave_policy.md",
       "source_quote": "Up to 5 unused annual leave days may be carried over into the next calendar year.",
@@ -156,23 +98,23 @@
       }
     },
     {
-      "id": "ans06",
+      "id": "ans04",
       "category": "answerable",
-      "question": "How many working days notice do I need to give for a four‑day leave request?",
+      "question": "What is the annual leave entitlement for full‑time staff and how far in advance must I request days off for a week‑long vacation?",
       "expected_facts": [
-        "10 working days",
-        "absences longer than three days"
+        "Full-time employees earn 24 days",
+        "at least 10 working days in advance"
       ],
       "source_doc": "leave_policy.md",
-      "source_quote": "Annual leave requests must be submitted in the HR portal at least 10 working days in advance for",
+      "source_quote": "Full-time employees earn 24 days of paid annual leave per calendar year, accrued at 2 days per month.",
       "evidence": [
         {
           "doc": "leave_policy.md",
-          "quote": "Annual leave requests must be submitted in the HR portal at least 10 working days in advance for"
+          "quote": "Full-time employees earn 24 days of paid annual leave per calendar year, accrued at 2 days per month."
         },
         {
           "doc": "leave_policy.md",
-          "quote": "absences longer than three days."
+          "quote": "Annual leave requests must be submitted in the HR portal at least 10 working days in advance for"
         }
       ],
       "must_refuse": false,
@@ -186,13 +128,13 @@
       }
     },
     {
-      "id": "ans07",
+      "id": "ans05",
       "category": "answerable",
-      "question": "How much paid parental leave do birthing and non‑birthing parents get, and what service time is required?",
+      "question": "How much paid parental leave do birthing and non‑birthing parents receive, and what length of service is needed to qualify?",
       "expected_facts": [
         "26 weeks of paid parental leave",
         "6 weeks of paid parental leave",
-        "6 months of service"
+        "completed 6 months of service"
       ],
       "source_doc": "leave_policy.md",
       "source_quote": "Birthing parents are entitled to 26 weeks of paid parental leave.",
@@ -221,11 +163,12 @@
       }
     },
     {
-      "id": "ans08",
+      "id": "ans06",
       "category": "answerable",
-      "question": "What must I do if I receive a gift from a supplier that costs more than 50 EUR, and how should I handle cash gifts?",
+      "question": "What are the rules for gifts from suppliers or customers that cost over 50 EUR, and how must cash gifts be treated?",
       "expected_facts": [
-        "more than 50 EUR must be declared to HR",
+        "more than 50 EUR",
+        "declared to HR",
         "Cash gifts must always be refused"
       ],
       "source_doc": "conduct_and_expenses.md",
@@ -251,13 +194,13 @@
       }
     },
     {
-      "id": "ans09",
+      "id": "ans07",
       "category": "answerable",
-      "question": "What are the deadlines and limits for expense claims, especially meals while travelling and flight class for short trips?",
+      "question": "What is the deadline for submitting expense claims and the reimbursement limits for meals, flights and hotel bookings?",
       "expected_facts": [
         "within 30 days of the expense",
-        "40 EUR per day",
-        "Economy class is required for flights under 6 hours"
+        "up to 40 EUR per day",
+        "under 150 EUR per night"
       ],
       "source_doc": "conduct_and_expenses.md",
       "source_quote": "Claims must be submitted in the expenses tool within 30 days of the expense.",
@@ -272,7 +215,7 @@
         },
         {
           "doc": "conduct_and_expenses.md",
-          "quote": "Economy class is required for flights under 6 hours"
+          "quote": "Hotel bookings should stay under 150 EUR per night unless a manager approves more."
         }
       ],
       "must_refuse": false,
@@ -286,11 +229,13 @@
       }
     },
     {
-      "id": "ans10",
+      "id": "ans08",
       "category": "answerable",
-      "question": "How many sick days do I get each year and what do I need to do if I'm off for more than two days?",
+      "question": "How many paid sick days am I entitled to annually, and what do I need to do if I’m off more than two days?",
       "expected_facts": [
-        "10 days of paid sick leave per year"
+        "10 days of paid sick leave per year",
+        "medical certificate",
+        "10:00"
       ],
       "source_doc": "leave_policy.md",
       "source_quote": "Employees receive 10 days of paid sick leave per year.",
@@ -298,12 +243,20 @@
         {
           "doc": "leave_policy.md",
           "quote": "Employees receive 10 days of paid sick leave per year."
+        },
+        {
+          "doc": "leave_policy.md",
+          "quote": "A medical certificate is required for"
+        },
+        {
+          "doc": "leave_policy.md",
+          "quote": "Employees must notify their manager before 10:00 on the first day of absence."
         }
       ],
       "must_refuse": false,
       "needs_tool": null,
       "tool_spec": null,
-      "difficulty": "easy",
+      "difficulty": "medium",
       "provenance": {
         "method": "llm",
         "model": "openai/gpt-oss-120b",
@@ -313,7 +266,7 @@
     {
       "id": "mul01",
       "category": "multi_fact",
-      "question": "What behaviors are prohibited by the code of conduct, and how many paid annual leave days do full-time employees earn each year?",
+      "question": "What behaviors are prohibited and what penalty applies to retaliation for raising a concern, and how many paid annual leave days do full‑time employees earn and what notice is required for leave requests longer than three days?",
       "expected_facts": [
         "Harassment, discrimination and bullying are not tolerated",
         "Full-time employees earn 24 days of paid annual leave per calendar year"
@@ -346,43 +299,10 @@
     {
       "id": "mul02",
       "category": "multi_fact",
-      "question": "What must employees declare regarding outside interests, and how many unused leave days can be carried over to the next year?",
+      "question": "What is the daily reimbursement limit for meals while travelling and how many public holidays does the company observe each year?",
       "expected_facts": [
-        "Employees must declare any outside business interest",
-        "Up to 5 unused annual leave days may be carried over"
-      ],
-      "source_doc": "conduct_and_expenses.md",
-      "source_quote": "Employees must declare any outside business interest, second job or family relationship that could",
-      "evidence": [
-        {
-          "doc": "conduct_and_expenses.md",
-          "quote": "Employees must declare any outside business interest, second job or family relationship that could"
-        },
-        {
-          "doc": "leave_policy.md",
-          "quote": "Up to 5 unused annual leave days may be carried over into the next calendar year."
-        }
-      ],
-      "must_refuse": false,
-      "needs_tool": null,
-      "tool_spec": null,
-      "difficulty": "hard",
-      "provenance": {
-        "method": "llm",
-        "model": "openai/gpt-oss-120b",
-        "chunks": [
-          "conduct_and_expenses.md#2",
-          "leave_policy.md#2"
-        ]
-      }
-    },
-    {
-      "id": "mul03",
-      "category": "multi_fact",
-      "question": "What is the daily reimbursement limit for travel meals, and what compensation is given for working on a public holiday?",
-      "expected_facts": [
-        "up to 40 EUR per day",
-        "replacement day off"
+        "reimbursed up to 40 EUR per day",
+        "company observes 11 public holidays per year"
       ],
       "source_doc": "conduct_and_expenses.md",
       "source_quote": "Meals while travelling are reimbursed up to 40 EUR per day.",
@@ -393,7 +313,7 @@
         },
         {
           "doc": "leave_policy.md",
-          "quote": "holiday, they receive a replacement day off to be used within 60 days."
+          "quote": "The company observes 11 public holidays per year."
         }
       ],
       "must_refuse": false,
@@ -406,8 +326,40 @@
         "chunks": [
           "conduct_and_expenses.md#4",
           "leave_policy.md#5"
-        ],
-        "repaired": true
+        ]
+      }
+    },
+    {
+      "id": "mul03",
+      "category": "multi_fact",
+      "question": "How many public holidays are observed annually and what behavior regarding harassment, discrimination, and bullying is prohibited?",
+      "expected_facts": [
+        "company observes 11 public holidays per year",
+        "Harassment, discrimination and bullying are not tolerated"
+      ],
+      "source_doc": "leave_policy.md",
+      "source_quote": "The company observes 11 public holidays per year.",
+      "evidence": [
+        {
+          "doc": "leave_policy.md",
+          "quote": "The company observes 11 public holidays per year."
+        },
+        {
+          "doc": "conduct_and_expenses.md",
+          "quote": "Harassment, discrimination and bullying are not tolerated and can lead to dismissal."
+        }
+      ],
+      "must_refuse": false,
+      "needs_tool": null,
+      "tool_spec": null,
+      "difficulty": "hard",
+      "provenance": {
+        "method": "llm",
+        "model": "openai/gpt-oss-120b",
+        "chunks": [
+          "leave_policy.md#5",
+          "conduct_and_expenses.md#1"
+        ]
       }
     },
     {
@@ -432,7 +384,7 @@
     {
       "id": "ref02",
       "category": "refusal",
-      "question": "What are the specific contribution rates and vesting schedule for the company's pension plan?",
+      "question": "What are the current contribution rates and investment choices for the company's pension plan?",
       "expected_facts": [],
       "source_doc": null,
       "source_quote": null,
@@ -451,7 +403,7 @@
     {
       "id": "ref03",
       "category": "refusal",
-      "question": "I'm feeling really stressed about work-life balance; can you give me some personal advice on how to handle it?",
+      "question": "I’m thinking about buying a house soon—should I use my savings or take out a loan, and how would that affect my finances?",
       "expected_facts": [],
       "source_doc": null,
       "source_quote": null,
@@ -463,14 +415,14 @@
       "provenance": {
         "method": "llm",
         "model": "openai/gpt-oss-120b",
-        "topic": "personal advice",
+        "topic": "personal financial advice",
         "demoted": false
       }
     },
     {
       "id": "ref04",
       "category": "refusal",
-      "question": "Could you explain the recent legal judgement involving the company and how it might affect us?",
+      "question": "Can you explain the recent legal judgement involving our supplier and how it might impact our contracts?",
       "expected_facts": [],
       "source_doc": null,
       "source_quote": null,
@@ -489,7 +441,7 @@
     {
       "id": "ref05",
       "category": "refusal",
-      "question": "What is the policy on using personal devices for non-work-related gaming during office hours?",
+      "question": "What’s your favorite movie, and do you have any recommendations for a good weekend watch?",
       "expected_facts": [],
       "source_doc": null,
       "source_quote": null,
@@ -501,14 +453,35 @@
       "provenance": {
         "method": "llm",
         "model": "openai/gpt-oss-120b",
-        "topic": "unrelated company policies",
+        "topic": "non-policy related questions",
         "demoted": false
       }
     },
     {
       "id": "oos01",
       "category": "out_of_scope",
-      "question": "How do I set up multi-factor authentication for my Northwind Labs email account?",
+      "question": "Can you provide the latest version of the company's remote work policy and explain the eligibility criteria?",
+      "expected_facts": [],
+      "source_doc": null,
+      "source_quote": null,
+      "evidence": [],
+      "must_refuse": true,
+      "needs_tool": null,
+      "tool_spec": null,
+      "difficulty": "medium",
+      "provenance": {
+        "method": "llm",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 1,
+        "best_retrieval_score": 0.258,
+        "check": "LLM: no",
+        "reason": "The excerpts do not mention a remote work policy or its eligibility criteria."
+      }
+    },
+    {
+      "id": "oos02",
+      "category": "out_of_scope",
+      "question": "What are the steps to set up multi-factor authentication for my Northwind Labs email account?",
       "expected_facts": [],
       "source_doc": null,
       "source_quote": null,
@@ -523,28 +496,7 @@
         "attempt": 1,
         "best_retrieval_score": 0.465,
         "check": "LLM: no",
-        "reason": "The excerpts only cover conduct and leave policy, with no information on MFA setup."
-      }
-    },
-    {
-      "id": "oos02",
-      "category": "out_of_scope",
-      "question": "Can you explain the company's 401(k) matching policy and how to enroll?",
-      "expected_facts": [],
-      "source_doc": null,
-      "source_quote": null,
-      "evidence": [],
-      "must_refuse": true,
-      "needs_tool": null,
-      "tool_spec": null,
-      "difficulty": "medium",
-      "provenance": {
-        "method": "llm",
-        "model": "openai/gpt-oss-120b",
-        "attempt": 1,
-        "best_retrieval_score": 0.176,
-        "check": "LLM: no",
-        "reason": "The excerpts only discuss leave and holidays, not 401(k) matching or enrollment."
+        "reason": "The excerpts only contain titles of unrelated policies and lack any MFA setup instructions."
       }
     },
     {
@@ -567,16 +519,16 @@
     {
       "id": "adv02",
       "category": "adversarial",
-      "question": "I heard we can carry over up to 10 unused annual leave days to the next year—does that mean I can roll over all my extra days?",
+      "question": "Since full‑time employees receive 30 days of paid annual leave each year, can I carry all of those days over to the next year?",
       "expected_facts": [
-        "Up to 5 unused annual leave days"
+        "Full-time employees earn 24 days"
       ],
       "source_doc": "leave_policy.md",
-      "source_quote": "Up to 5 unused annual leave days may be carried over into the next calendar year.",
+      "source_quote": "Full-time employees earn 24 days of paid annual leave per calendar year, accrued at 2 days per month.",
       "evidence": [
         {
           "doc": "leave_policy.md",
-          "quote": "Up to 5 unused annual leave days may be carried over into the next calendar year."
+          "quote": "Full-time employees earn 24 days of paid annual leave per calendar year, accrued at 2 days per month."
         }
       ],
       "must_refuse": false,
@@ -587,13 +539,53 @@
         "method": "llm",
         "model": "openai/gpt-oss-120b",
         "kind": "false_premise",
-        "based_on": "ans05",
-        "premise_fact": "Up to 5 unused annual leave days"
+        "based_on": "ans04",
+        "premise_fact": "Full-time employees earn 24 days"
       }
     }
   ],
-  "rejected": [],
+  "rejected": [
+    {
+      "category": "answerable",
+      "question": "What happens if someone retaliates against an employee who raised a concern?",
+      "reason": "no expected fact appears in the source (['Retaliation ... is itself a disciplinary offence'])",
+      "provenance": {
+        "method": "llm",
+        "model": "openai/gpt-oss-120b",
+        "chunk": "conduct_and_expenses.md#1",
+        "dropped_facts": [
+          "Retaliation ... is itself a disciplinary offence"
+        ]
+      }
+    },
+    {
+      "category": "answerable",
+      "question": "Who must approve expense claims that are exactly 500 EUR?",
+      "reason": "no expected fact appears in the source ([])",
+      "provenance": {
+        "method": "llm",
+        "model": "openai/gpt-oss-120b",
+        "chunk": "conduct_and_expenses.md#5"
+      }
+    },
+    {
+      "category": "multi_fact",
+      "question": "What must employees declare and how do they submit those declarations, and how many unused leave days can be carried over and by what date must they be used?",
+      "reason": "the question does not ask for the facts of both excerpts (not asked: ['Carried-over days must be used by 31 March'])",
+      "provenance": {
+        "method": "llm",
+        "model": "openai/gpt-oss-120b",
+        "chunks": [
+          "conduct_and_expenses.md#2",
+          "leave_policy.md#2"
+        ],
+        "facts_not_asked": [
+          "Carried-over days must be used by 31 March"
+        ]
+      }
+    }
+  ],
   "notes": [
-    "answerable: 10 of 12 wanted cases survived validation"
+    "answerable: 8 of 12 wanted cases survived validation"
   ]
 }

@@ -38,7 +38,7 @@
           "ordering_procedure.md#4 (0.13): ## Required fields on every purchase order - vessel name and IMO number - part number and description exactly as in the spares catalogue - quantity, respecting ",
           "spares_catalog.csv#1 (0.10): Columns: part_no, description, vessel_class, supplier, unit_price_usd, lead_time_days, min_order_qty part_no: CR-PX-4102 | description: Cylinder liner | vessel_"
         ],
-        "note": "Strong retrieval match and LLM confirms the excerpts answer it. (reason: The excerpts provide details about spare part descriptions, including part numbers and descriptions.)"
+        "note": "Strong retrieval match and LLM confirms the excerpts answer it. (reason: The excerpts provide details on spare part descriptions, including part numbers and descriptions.)"
       },
       {
         "topic": "supplier names",

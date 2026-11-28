@@ -3,50 +3,50 @@
     {
       "name": "intake",
       "status": "done",
-      "seconds": 30.5,
+      "seconds": 31.4,
       "llm_calls": 9,
       "note": ""
     },
     {
       "name": "generate",
       "status": "done",
-      "seconds": 10.9,
+      "seconds": 11.3,
       "llm_calls": 2,
       "note": ""
     },
     {
       "name": "evals",
       "status": "done",
-      "seconds": 67.7,
-      "llm_calls": 13,
+      "seconds": 66.3,
+      "llm_calls": 12,
       "note": ""
     },
     {
       "name": "calibrate",
       "status": "done",
-      "seconds": 53.2,
+      "seconds": 54.7,
       "llm_calls": 3,
       "note": ""
     },
     {
       "name": "baseline",
       "status": "done",
-      "seconds": 125.3,
-      "llm_calls": 27,
+      "seconds": 113.0,
+      "llm_calls": 26,
       "note": ""
     },
     {
       "name": "optimize",
       "status": "done",
-      "seconds": 473.8,
-      "llm_calls": 102,
+      "seconds": 425.3,
+      "llm_calls": 95,
       "note": ""
     },
     {
       "name": "holdout",
       "status": "done",
-      "seconds": 52.7,
-      "llm_calls": 11,
+      "seconds": 37.4,
+      "llm_calls": 7,
       "note": ""
     },
     {
@@ -64,10 +64,10 @@
   "gen_backend": "ollama (local)",
   "judge_model": "openai/gpt-oss-120b",
   "judge_backend": "openai @ api.groq.com",
-  "gen_calls": 131,
-  "gen_tokens": 192083,
-  "judge_calls": 36,
-  "judge_tokens": 31887,
-  "wall_seconds": 814.0,
+  "gen_calls": 112,
+  "gen_tokens": 155471,
+  "judge_calls": 42,
+  "judge_tokens": 29052,
+  "wall_seconds": 739.5,
   "budget": null
 }

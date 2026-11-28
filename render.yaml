@@ -1,0 +1,22 @@
+# Render blueprint: one free web service built from the Dockerfile.
+# The container listens on $PORT, which Render sets. Keys are never stored here: Render asks for
+# FORGE_API_KEY when the blueprint is first applied (sync: false).
+services:
+  - type: web
+    name: forgeai
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: FORGE_API_KEY
+        sync: false
+      - key: FORGE_BACKEND
+        value: openai
+      - key: FORGE_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: FORGE_GEN_MODEL
+        value: openai/gpt-oss-20b
+      - key: FORGE_JUDGE_MODEL
+        value: openai/gpt-oss-120b
+      - key: FORGE_REASONING_EFFORT
+        value: low

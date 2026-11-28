@@ -1,12 +1,3 @@
----
-title: ForgeAI
-emoji: 🔨
-colorFrom: yellow
-colorTo: red
-sdk: docker
-app_port: 7860
----
-
 # ForgeAI
 
 **Build a chat agent that answers only from your documents, then prove how well it works.**
@@ -121,11 +112,11 @@ docker build -t forgeai .
 docker run -p 7860:7860 --env-file .env forgeai
 ```
 
-**Hugging Face Spaces:** create a Space with the **Docker** SDK, add `FORGE_API_KEY` as a secret
-and the other variables above under *Settings → Variables and secrets*, then push this repository
-to the Space. The header at the top of this README already configures it. Builds made on a free
-Space are lost when it restarts; add persistent storage and set `FORGE_RUNS_DIR=/data/runs` to
-keep them. The two showcase runs ship inside the image.
+**Render (free):** in the Render dashboard choose **New → Blueprint**, pick this GitHub repository
+and paste your API key when asked. [`render.yaml`](render.yaml) sets up everything else. The free
+plan sleeps after a period without traffic and wakes on the next visit (about a minute). Its disk
+is wiped on restart, so new builds don't persist; the two showcase runs ship inside the image.
+Any other host that runs a Dockerfile works the same way: the container listens on `$PORT`.
 
 ## Samples and showcase runs
 
