@@ -76,7 +76,7 @@ def build(brief: str, docs: str | Path, out: str | Path, *, max_iters: int = 3, 
           fresh: bool = False, n_evals: int = 24, answer_fn: AnswerFn = unattended_answers,
           gen_llm: LLM | None = None, judge_llm: LLM | None = None, settings: Settings | None = None,
           progress: Callable[[str], None] = print,
-          on_event: Callable[[dict], None] | None = None) -> tuple[Path, int]:
+          on_event: Callable[[dict], None] | None = None, budget: Budget | None = None) -> tuple[Path, int]:
     """Run every stage. Returns (report path, exit code: 0 complete, 1 a stage failed, 2 budget stop).
 
     `on_event`, if given, receives structured stage events for live views, e.g.
@@ -94,7 +94,7 @@ def build(brief: str, docs: str | Path, out: str | Path, *, max_iters: int = 3, 
     out.mkdir(parents=True, exist_ok=True)
     if fresh:
         _clear_artifacts(out)
-    budget = Budget(max_llm_calls)
+    budget = budget or Budget(max_llm_calls)
     gen = gen_llm or llm_for("gen", settings)
     judge = judge_llm or llm_for("judge", settings)
     gen.budget = judge.budget = budget

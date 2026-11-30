@@ -248,6 +248,12 @@ def create_app(config: ServerConfig | None = None, llm_factory: LLMFactory = def
         reqs = manager.edit_requirements(job, body.must_answer_topics, body.must_refuse_topics)
         return {"status": job.status, "requirements": reqs.model_dump()}
 
+    @app.post("/api/builds/{job_id}/stop")
+    def post_stop(job_id: str) -> dict[str, Any]:
+        job = job_or_404(job_id)
+        manager.stop(job)
+        return {"status": job.status}
+
     @app.post("/api/builds/{job_id}/approve")
     def post_approve(job_id: str) -> dict[str, Any]:
         job = job_or_404(job_id)
@@ -266,6 +272,24 @@ def create_app(config: ServerConfig | None = None, llm_factory: LLMFactory = def
         if not run:
             raise HTTPException(404, "No run with that id.")
         return run_detail(config, run, live_statuses().get(run_id))
+
+    @app.delete("/api/runs/{run_id}", status_code=204)
+    def delete_run(run_id: str) -> None:
+        run = run_path(config, run_id)
+        if not run:
+            raise HTTPException(404, "No run with that id.")
+        if run_id in config.showcase:
+            raise HTTPException(403, "The showcase runs can't be deleted.")
+        if run_id in live_statuses():
+            raise HTTPException(409, "This build is still in progress; stop it first.")
+        try:
+            shutil.rmtree(run)
+        except OSError:  # Windows: a file is still open (a download, or an editor)
+            raise HTTPException(409, "Some of this run's files are in use; try again in a moment.")
+        manager.jobs.pop(run_id, None)
+        with agents_lock:
+            for key in [k for k in agents if k[0] == run_id]:
+                del agents[key]
 
     @app.get("/api/runs/{run_id}/files/{name}")
     def get_file(run_id: str, name: str) -> FileResponse:

@@ -28,6 +28,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     }
     throw new ApiError(response.status, message)
   }
+  if (response.status === 204) return undefined as T
   return (await response.json()) as T
 }
 
@@ -50,6 +51,8 @@ export const api = {
       method: "PUT",
       ...json({ must_answer_topics, must_refuse_topics }),
     }),
+  stop: (id: string) => request<{ status: string }>(`/api/builds/${encodeURIComponent(id)}/stop`, { method: "POST" }),
+  deleteRun: (id: string) => request<void>(`/api/runs/${encodeURIComponent(id)}`, { method: "DELETE" }),
   approve: (id: string) => request<{ status: string }>(`/api/builds/${encodeURIComponent(id)}/approve`, { method: "POST" }),
   chat: (id: string, message: string, history: { role: "user" | "assistant"; content: string }[]) =>
     request<ChatReply>(`/api/runs/${encodeURIComponent(id)}/chat`, { method: "POST", ...json({ message, history }) }),

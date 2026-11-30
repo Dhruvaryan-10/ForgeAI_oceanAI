@@ -2,6 +2,7 @@ import { useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import { ShowcasePill, StatusPill, ToolPills } from "@/components/badges"
 import { AlertTriangle, CheckCircle2, FolderOpen, Plus, Search } from "@/components/icons"
+import { DeleteRunButton, StopBuildButton } from "@/components/BuildActions"
 import { RunLink, runTransitionName } from "@/components/RunCard"
 import { EmptyState, ErrorState } from "@/components/states"
 import { Button } from "@/components/ui/button"
@@ -65,10 +66,10 @@ function ScoreCell({ run }: { run: RunSummary }) {
 
 function RunRow({ run }: { run: RunSummary }) {
   return (
-    <li className="scroll-rise-sm">
+    <li className="scroll-rise-sm flex items-center">
       <RunLink
         run={run}
-        className="group flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-accent/50 focus-visible:bg-accent/50 xl:grid xl:grid-cols-[minmax(0,2fr)_8.5rem_9.5rem_minmax(0,1.2fr)_6.5rem] xl:items-center xl:gap-6"
+        className="group flex min-w-0 flex-1 flex-col gap-3 px-5 py-4 transition-colors hover:bg-accent/50 focus-visible:bg-accent/50 xl:grid xl:grid-cols-[minmax(0,2fr)_8.5rem_9.5rem_minmax(0,1.2fr)_6.5rem] xl:items-center xl:gap-6"
       >
         <div className="min-w-0">
           <p className="truncate font-semibold group-hover:text-link" style={{ viewTransitionName: runTransitionName(run.id, "title") }}>
@@ -86,6 +87,10 @@ function RunRow({ run }: { run: RunSummary }) {
           <span className="text-sm text-muted-foreground tabular xl:text-right">{shortDate(run.created)}</span>
         </div>
       </RunLink>
+      {/* Outside the link: a button can't sit inside an anchor. */}
+      <div className="w-12 shrink-0 pr-3">
+        {isLive(run) ? <StopBuildButton id={run.id} name={run.name} compact /> : !run.showcase && <DeleteRunButton id={run.id} name={run.name} compact />}
+      </div>
     </li>
   )
 }

@@ -14,8 +14,9 @@ import {
 } from "@/components/icons"
 import { AnimatePresence, m } from "framer-motion"
 import { useEffect, useMemo, useRef, useState } from "react"
-import { Link, useParams } from "react-router-dom"
+import { Link, useNavigate, useParams } from "react-router-dom"
 import { StatusPill, VerdictPill } from "@/components/badges"
+import { DeleteRunButton, StopBuildButton } from "@/components/BuildActions"
 import { Counter, EASE } from "@/components/motion"
 import { PageSkeleton, ErrorState } from "@/components/states"
 import { TopicListEditor } from "@/components/TopicListEditor"
@@ -258,6 +259,7 @@ export function LiveBuild() {
   })
   const { events, tick, ended } = useBuildStream(id)
   const now = useNow()
+  const navigate = useNavigate()
 
   if (isLoading) return <PageSkeleton />
   if (error || !build) {
@@ -308,6 +310,11 @@ export function LiveBuild() {
               {build.max_llm_calls ? <span className="text-sm font-normal text-muted-foreground"> / {build.max_llm_calls}</span> : null}
             </dd>
           </div>
+          {!finished && (
+            <div className="self-center">
+              <StopBuildButton id={build.id} name={build.requirements?.agent_name ?? "this build"} />
+            </div>
+          )}
         </dl>
       </header>
 
@@ -330,7 +337,7 @@ export function LiveBuild() {
           aria-live="polite"
         >
           <div className="min-w-0">
-            <p className="text-lg font-semibold">{status === "done" ? "The agent is ready" : status === "stopped" ? "The build stopped at its call budget" : "The build didn't finish"}</p>
+            <p className="text-lg font-semibold">{status === "done" ? "The agent is ready" : status === "stopped" ? (build.error?.includes("stopped by a person") ? "You stopped this build" : "The build stopped at its call budget") : "The build didn't finish"}</p>
             {build.error && <p className="mt-1 text-sm text-muted-foreground">{build.error}</p>}
             {status !== "done" && logTail.length > 0 && (
               <pre className="mt-3 max-h-40 overflow-auto rounded-lg bg-surface-2/60 p-3 font-mono text-[12px] whitespace-pre-wrap">
@@ -338,18 +345,23 @@ export function LiveBuild() {
               </pre>
             )}
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <Link to={`/runs/${build.id}`}>
-                <FileBarChart /> Open report
-              </Link>
-            </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            {build.has_run && (
+              <Button asChild size="lg">
+                <Link to={`/runs/${build.id}`}>
+                  <FileBarChart /> Open report
+                </Link>
+              </Button>
+            )}
             {status === "done" && (
               <Button asChild size="lg" variant="outline">
                 <Link to={`/chat/${build.id}`}>
                   <MessagesSquare /> Chat with agent
                 </Link>
               </Button>
+            )}
+            {build.has_run && (
+              <DeleteRunButton id={build.id} name={build.requirements?.agent_name ?? "this run"} onDone={() => navigate("/app")} />
             )}
           </div>
         </section>

@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import queue
 import secrets
+import shutil
 import threading
 import time
 import traceback
@@ -23,13 +24,13 @@ from typing import Any, Callable
 from forgeai.config import get_settings
 from forgeai.groundability import apply_groundability, build_scope
 from forgeai.intake import NoDocumentsError, draft_requirements, format_previews, propose_questions
-from forgeai.llm import LLM, add_wait_listener, llm_for, remove_wait_listener
+from forgeai.llm import LLM, Budget, BudgetExceeded, add_wait_listener, llm_for, remove_wait_listener
 from forgeai.loader import load_folder
 from forgeai.pipeline import build
 from forgeai.retrieval import Index
 from forgeai.schemas import QA, ClarifyingQuestion, Requirements, clean_str_list
 
-from .settings import ServerConfig
+from .settings import STOPPED_BY_PERSON, ServerConfig
 
 LLMFactory = Callable[[str], LLM]  # role "gen" or "judge" -> a fresh client
 TERMINAL = {"done", "failed", "stopped", "expired"}
@@ -73,6 +74,8 @@ class Job:
     events: list[dict[str, Any]] = field(default_factory=list)
     gen: LLM | None = None
     judge: LLM | None = None
+    budget: Budget | None = None              # the running phase's; closing it stops the build
+    stop_requested: bool = False
     _chunks: list = field(default_factory=list, repr=False)
     _previews: str = ""
     cond: threading.Condition = field(default_factory=threading.Condition, repr=False)
@@ -119,6 +122,7 @@ class Job:
             "questions": [q.model_dump() for q in self.questions] if self.status == "awaiting_answers" else [],
             "requirements": self.requirements.model_dump() if self.requirements else None,
             "intake_warnings": self.intake_warnings,
+            "has_run": self.run_dir.is_dir(),  # false once a queued build is dropped (its folder is removed)
         }
 
 
@@ -136,11 +140,11 @@ class JobManager:
     # ---------------------------------------------------------------- public
 
     def waiting(self) -> int:
-        return self._queue.qsize()
+        return sum(j.status == "queued" for j in list(self.jobs.values()))  # stopped jobs may still sit in the queue
 
     def submit(self, job: Job) -> Job:
         with self._lock:
-            if self._queue.qsize() >= self.config.max_queue:
+            if self.waiting() >= self.config.max_queue:
                 raise JobError(f"The build queue is full ({self.config.max_queue} waiting). Try again later.")
             job.phase = "build" if job.auto else "intake_questions"
             self.jobs[job.id] = job
@@ -190,6 +194,24 @@ class JobManager:
         job.phase = "build"
         self._enqueue(job)
 
+    def stop(self, job: Job) -> None:
+        """Take a waiting build off the queue, or end a running one at its next model call."""
+        with self._lock:
+            if job.status in TERMINAL:
+                raise JobError(f"This build has already ended (status: {job.status}).")
+            job.stop_requested = True
+            if job.status == "queued" or job.status.startswith("awaiting"):
+                job.error = f"Build {STOPPED_BY_PERSON} before it finished."
+                job.finished = time.time()
+                job.emit("error", message=job.error)
+                job.set_status("stopped")
+                if job.started is None:  # never ran: only the uploads are on disk
+                    shutil.rmtree(job.run_dir, ignore_errors=True)
+            else:
+                if job.budget:
+                    job.budget.stop(STOPPED_BY_PERSON)
+                job.emit("message", text="Stopping after the current model call...")
+
     # ---------------------------------------------------------------- worker
 
     def _enqueue(self, job: Job) -> None:
@@ -200,9 +222,16 @@ class JobManager:
     def _loop(self) -> None:
         while True:
             job = self._queue.get()
+            if job.status != "queued":  # stopped while it waited
+                continue
             self._current = job
             try:
                 self._run_phase(job)
+            except BudgetExceeded as exc:  # a person stopped the interactive intake
+                job.error = str(exc)
+                job.emit("error", message=job.error)
+                job.finished = time.time()
+                job.set_status("stopped")
             except Exception as exc:  # never let one build kill the worker
                 job.error = f"{type(exc).__name__}: {exc}"
                 job.emit("error", message=job.error, trace=traceback.format_exc(limit=4))
@@ -215,6 +244,10 @@ class JobManager:
         job.started = job.started or time.time()
         job.gen = job.gen or self.llm_factory("gen")
         job.judge = job.judge or self.llm_factory("judge")
+        job.budget = Budget(job.max_llm_calls if job.phase == "build" else None)
+        job.gen.budget = job.judge.budget = job.budget
+        if job.stop_requested:
+            job.budget.stop(STOPPED_BY_PERSON)
         worker = threading.current_thread()
 
         def on_wait(kind: str, seconds: float, detail: str) -> None:
@@ -229,6 +262,8 @@ class JobManager:
             remove_wait_listener(on_wait)
 
     def _pause(self, job: Job, status: str) -> None:
+        if job.stop_requested:
+            raise BudgetExceeded(STOPPED_BY_PERSON)
         job.paused_at = time.time()
         job.set_status(status)
 
@@ -266,17 +301,19 @@ class JobManager:
         job.set_status("running")
         _, code = build(job.brief, job.docs_dir, job.run_dir, max_iters=job.max_iters,
                         max_llm_calls=job.max_llm_calls, gen_llm=job.gen, judge_llm=job.judge,
-                        progress=lambda text: job.emit("message", text=text), on_event=job.on_pipeline_event)
+                        progress=lambda text: job.emit("message", text=text), on_event=job.on_pipeline_event,
+                        budget=job.budget)
         job.exit_code = code
         job.finished = time.time()
         log = _read_json(job.run_dir / "build_log.json") or {}
+        report = _read_json(job.run_dir / "report.json")  # before the final status: after it, the run may be deleted
         if code == 0:
             job.set_status("done")
         else:
             job.error = log.get("stopped") or "the build stopped early"
             job.emit("error", message=job.error)
             job.set_status("stopped" if code == 2 else "failed")
-        job.emit("finished", exit_code=code, report=_read_json(job.run_dir / "report.json"))
+        job.emit("finished", exit_code=code, report=report)
 
 
 def _read_json(path: Path) -> Any:

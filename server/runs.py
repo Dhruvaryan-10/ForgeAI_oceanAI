@@ -10,7 +10,7 @@ from typing import Any
 
 import yaml
 
-from .settings import RUN_ID, ServerConfig
+from .settings import RUN_ID, STOPPED_BY_PERSON, ServerConfig
 
 DOWNLOADS = {"agent.yaml": "application/x-yaml", "evals.json": "application/json",
              "report.md": "text/markdown", "report.json": "application/json",
@@ -52,7 +52,7 @@ def _status_from_log(log: dict | None, report: dict | None) -> str:
     if not log:
         return "incomplete"
     if log.get("stopped"):
-        return "stopped" if "budget" in str(log["stopped"]) else "failed"
+        return "stopped" if any(w in str(log["stopped"]) for w in ("budget", STOPPED_BY_PERSON)) else "failed"
     return "done" if report and report.get("final_total") else "incomplete"
 
 

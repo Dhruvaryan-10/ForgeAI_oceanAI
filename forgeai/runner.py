@@ -87,7 +87,9 @@ class ModelTurn(BaseModel):
 
     @model_validator(mode="after")
     def _tool_or_answer(self) -> "ModelTurn":
-        if not self.tool and self.answer is None:
+        # A bare {"refused": true} is a clear refusal (seen live with gpt-oss-20b); _post_check fills in
+        # the agent's refusal message.
+        if not self.tool and self.answer is None and not self.refused:
             raise ValueError('reply must contain either "tool" or "answer"')
         return self
 

@@ -37,6 +37,7 @@ export {
   MagnifyingGlass as Search,
   ShieldCheck,
   Sparkle as Sparkles,
+  Square,
   Sun,
   Trash as Trash2,
   UploadSimple as Upload,

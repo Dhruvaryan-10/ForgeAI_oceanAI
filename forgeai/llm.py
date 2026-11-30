@@ -473,8 +473,15 @@ class Budget:
     def __init__(self, max_calls: int | None = None) -> None:
         self.max_calls = max_calls
         self.used = 0
+        self.stop_reason: str | None = None
+
+    def stop(self, reason: str) -> None:
+        """End the run at its next model call, through the same clean stop as a spent budget."""
+        self.stop_reason = reason
 
     def spend(self) -> None:
+        if self.stop_reason:
+            raise BudgetExceeded(self.stop_reason)
         if self.max_calls is not None and self.used >= self.max_calls:
             raise BudgetExceeded(f"LLM call budget of {self.max_calls} calls is spent")
         self.used += 1

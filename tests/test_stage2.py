@@ -606,3 +606,10 @@ def test_refusal_in_the_models_own_words_is_kept():
     agent, _ = make_agent([answer("I can't help with pay questions; please ask HR.", refused=True)])
     reply = agent.ask("What is my salary band?")
     assert reply.answer == "I can't help with pay questions; please ask HR." and reply.warnings == []
+
+
+def test_bare_refusal_without_an_answer_field_is_accepted():
+    agent, _ = make_agent([{"refused": True, "sources": [], "confidence": "high"}])
+    reply = agent.ask("What is the pension contribution rate?")
+    assert reply.refused and reply.answer == "Sorry, I can't help with that."
+    assert reply.llm_calls == 1 and reply.warnings == []

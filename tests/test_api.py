@@ -17,7 +17,7 @@ from forgeai.config import get_settings
 from forgeai.llm import LLM
 from server import app as app_module
 from server.app import create_app
-from server.settings import ServerConfig
+from server.settings import STOPPED_BY_PERSON, ServerConfig
 from test_stage3 import HR_DOCS, SmartFake
 
 SECRET = "sk-test-SECRET-do-not-leak-1234"
@@ -316,3 +316,63 @@ def test_ui_and_json_are_gzipped_but_the_build_stream_is_not(tmp_path):
     with client.stream("GET", f"/api/builds/{run_id}/events", headers={"Accept-Encoding": "gzip"}) as r:
         assert r.headers["content-type"].startswith("text/event-stream")
         assert "content-encoding" not in r.headers  # progress must arrive event by event, not buffered
+
+
+# ------------------------------------------------------------------ stop and delete
+
+
+class SlowFake(SmartFake):
+    """Takes a moment per call, so a test can act while a build is running."""
+
+    def __call__(self, prompt: str, temperature: float, model: str) -> str:
+        time.sleep(0.05)
+        return super().__call__(prompt, temperature, model)
+
+
+def test_a_running_build_stops_cleanly_and_keeps_its_report(tmp_path):
+    client = make_client(tmp_path, SlowFake)
+    run_id = start_build(client)
+    wait_for(client, run_id, {"running"})
+    assert client.post(f"/api/builds/{run_id}/stop").status_code == 200
+    snap = wait_for(client, run_id, {"stopped"})
+    assert STOPPED_BY_PERSON in snap["error"]
+    assert (tmp_path / "runs" / run_id / "report.md").exists()
+    assert next(r for r in client.get("/api/runs").json() if r["id"] == run_id)["status"] == "stopped"
+    assert client.post(f"/api/builds/{run_id}/stop").status_code == 409  # already ended
+
+
+def test_a_queued_build_is_dropped_and_its_uploads_removed(tmp_path):
+    client = make_client(tmp_path, SlowFake)
+    first, second = start_build(client), start_build(client)
+    assert client.get(f"/api/builds/{second}").json()["status"] == "queued"
+    assert client.post(f"/api/builds/{second}/stop").json()["status"] == "stopped"
+    assert not (tmp_path / "runs" / second).exists()
+    assert client.get("/api/health").json()["queue_waiting"] == 0
+    client.post(f"/api/builds/{first}/stop")
+    wait_for(client, first, {"stopped"})
+    assert client.get(f"/api/builds/{second}").json()["status"] == "stopped"  # the worker skipped it
+
+
+def test_a_build_paused_at_the_checkpoint_can_be_stopped(tmp_path):
+    client = make_client(tmp_path, AskingFake)
+    run_id = start_build(client, auto=False)
+    wait_for(client, run_id, {"awaiting_answers"})
+    assert client.post(f"/api/builds/{run_id}/stop").json()["status"] == "stopped"
+    assert client.post(f"/api/builds/{run_id}/answers", json={"answers": ["staff"]}).status_code == 409
+
+
+def test_finished_runs_can_be_deleted_but_live_and_showcase_runs_cannot(tmp_path):
+    client = make_client(tmp_path, SlowFake)
+    run_id = start_build(client)
+    wait_for(client, run_id, {"running"})
+    assert client.delete(f"/api/runs/{run_id}").status_code == 409
+    client.post(f"/api/builds/{run_id}/stop")
+    wait_for(client, run_id, {"stopped"})
+    assert client.delete(f"/api/runs/{run_id}").status_code == 204
+    assert not (tmp_path / "runs" / run_id).exists()
+    assert client.get(f"/api/runs/{run_id}").status_code == 404
+    assert client.delete(f"/api/runs/{run_id}").status_code == 404
+    (tmp_path / "runs" / "hr_build").mkdir()
+    assert client.delete("/api/runs/hr_build").status_code == 403
+    assert client.delete("/api/runs/..").status_code in (404, 405)  # never reaches a folder
+    assert client.delete("/api/runs/bad.name").status_code == 404

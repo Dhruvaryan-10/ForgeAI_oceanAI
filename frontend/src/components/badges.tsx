@@ -31,7 +31,7 @@ export function Pill({ tone = "muted", icon, children, className }: { tone?: Ton
 const RUN_STATUS: Record<string, { tone: Tone; label: string; icon: ReactNode }> = {
   done: { tone: "pass", label: "Complete", icon: <CheckCircle2 /> },
   failed: { tone: "fail", label: "Failed", icon: <XCircle /> },
-  stopped: { tone: "partial", label: "Stopped by budget", icon: <PauseCircle /> },
+  stopped: { tone: "partial", label: "Stopped", icon: <PauseCircle /> },
   expired: { tone: "muted", label: "Expired", icon: <CircleDashed /> },
   incomplete: { tone: "muted", label: "Incomplete", icon: <CircleDashed /> },
   queued: { tone: "muted", label: "Queued", icon: <Loader2 className="animate-spin" /> },

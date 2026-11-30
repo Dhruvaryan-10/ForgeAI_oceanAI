@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
+STOPPED_BY_PERSON = "stopped by a person"
 ALLOWED_EXTENSIONS = {".pdf", ".md", ".txt", ".csv"}
 
 

@@ -243,6 +243,7 @@ export interface BuildSnapshot {
   questions: { question: string; why: string }[]
   requirements: Requirements | null
   intake_warnings: string[]
+  has_run: boolean
 }
 
 export interface BuildEvent {
